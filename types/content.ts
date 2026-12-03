@@ -80,16 +80,24 @@ export interface Social {
   href: string;
 }
 
+export type ProjectCategory = 'AI/ML' | 'Website' | 'Management System' | (string & {});
+
 export interface Project {
   id: number;
   name: string;
+  /** Path in /public (e.g. /projects/x.jpg) or a URL from a host in next.config.js. */
   image: string;
   description: string;
+  category: ProjectCategory;
+  year: number;
+  /** Main technologies, shown as tags (colours in `tagColors`). */
   tags: string[];
   /** '' hides the link. */
   source_code: string;
   /** '' hides the link. */
   demo: string;
+  /** Full write-up, e.g. on kaushalpatel.com. '' hides the link. */
+  case_study: string;
   featured?: boolean;
 }
 
@@ -146,24 +154,36 @@ export interface Article {
 
 export interface GithubUser {
   login: string;
-  name?: string | null;
-  bio?: string | null;
-  location?: string | null;
+  name: string | null;
+  bio: string | null;
+  location: string | null;
   avatar_url: string;
-  public_repos: number | string;
-  followers: number | string;
+  html_url: string;
+  public_repos: number;
+  followers: number;
+  following: number;
+  /** ISO date the account was created. */
+  created_at: string | null;
 }
 
 export interface GithubRepo {
   id: number;
   name: string;
+  full_name: string;
   description: string | null;
   html_url: string;
+  clone_url: string;
   homepage: string | null;
   language: string | null;
+  topics: string[];
   watchers: number;
   forks: number;
   stargazers_count: number;
+  open_issues_count: number;
+  fork: boolean;
+  archived: boolean;
+  created_at: string;
+  pushed_at: string;
 }
 
 /** Optional per-page SEO overrides returned from getStaticProps as `seo`. */

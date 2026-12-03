@@ -5,7 +5,7 @@ import type { Config } from 'tailwindcss';
 const v = (name: string): string => `var(--${name})`;
 
 const config: Config = {
-  content: ['./pages/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './data/**/*.{ts,tsx}'],
+  content: ['./pages/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './data/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {

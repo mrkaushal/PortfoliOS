@@ -84,7 +84,7 @@ const ALIASES: Record<string, string> = { cd: 'open', socials: 'contact', cls: '
 
 const banner = () => (
   <div>
-    <div className={styles.accent}>Welcome to {profile.name}&apos;s portfolio terminal.</div>
+    <div className={styles.accent}>Welcome to PortfoliOS — {profile.name}&apos;s portfolio terminal.</div>
     <div className={styles.muted}>
       Type <span className={styles.cmd}>help</span> to see available commands. Use Tab to
       autocomplete and ↑/↓ for history.
@@ -145,7 +145,7 @@ const LOGO = [
 const Neofetch = () => {
   const theme = themes.find((t) => t.id === getTheme())?.name;
   const rows = [
-    ['OS', 'Portfolio OS (VS Code edition)'],
+    ['OS', 'PortfoliOS'],
     ['Host', profile.location],
     ['Role', profile.roles.slice(0, 2).join(', ')],
     ['Shell', 'bash (in your browser)'],
@@ -159,9 +159,9 @@ const Neofetch = () => {
       <pre className="leading-tight text-accent">{LOGO.join('\n')}</pre>
       <div className="whitespace-normal">
         <div>
-          <span className="text-term-green">{profile.github}</span>@<span className="text-term-green">portfolio</span>
+          <span className="text-term-green">{profile.github}</span>@<span className="text-term-green">portfolios</span>
         </div>
-        <div className="text-muted">{'-'.repeat(profile.github.length + 10)}</div>
+        <div className="text-muted">{'-'.repeat(profile.github.length + 11)}</div>
         {rows.map(([k, v]) => (
           <div key={k}>
             <span className="font-bold text-accent">{k}</span>: {v}
@@ -218,7 +218,7 @@ const Terminal = () => {
     const echoLine = (
       <div>
         <span className={styles.prompt}>
-          {profile.github}@portfolio:<span className={styles.path}>{cwd}</span>$
+          {profile.github}@portfolios:<span className={styles.path}>{cwd}</span>$
         </span>{' '}
         {raw}
       </div>
@@ -322,13 +322,24 @@ const Terminal = () => {
             {projects.map((p) => (
               <div key={p.id} className={styles.block}>
                 <span className={styles.accent}>{p.name}</span>{' '}
-                <span className={styles.muted}>[{p.tags.join(', ')}]</span>
+                <span className={styles.muted}>{p.category} · {p.year} [{p.tags.join(', ')}]</span>
                 <div>{p.description}</div>
-                {(p.source_code || p.demo) && (
+                {(p.source_code || p.demo || p.case_study) && (
                   <div>
-                    {p.source_code && <ExtLink href={p.source_code}>source</ExtLink>}
-                    {p.source_code && p.demo && ' · '}
-                    {p.demo && <ExtLink href={p.demo}>demo</ExtLink>}
+                    {(
+                      [
+                        [p.demo, 'demo'],
+                        [p.source_code, 'source'],
+                        [p.case_study, 'case study'],
+                      ] as const
+                    )
+                      .filter(([href]) => href)
+                      .map(([href, label], i) => (
+                        <span key={label}>
+                          {i > 0 && ' · '}
+                          <ExtLink href={href}>{label}</ExtLink>
+                        </span>
+                      ))}
                   </div>
                 )}
               </div>
@@ -541,7 +552,7 @@ const Terminal = () => {
       push(
         <div>
           <span className={styles.prompt}>
-            {profile.github}@portfolio:<span className={styles.path}>{cwd}</span>$
+            {profile.github}@portfolios:<span className={styles.path}>{cwd}</span>$
           </span>{' '}
           {input}^C
         </div>
@@ -633,7 +644,7 @@ const Terminal = () => {
         ))}
         <div className="flex items-center gap-2">
           <span className={styles.prompt}>
-            {profile.github}@portfolio:<span className={styles.path}>{cwd}</span>$
+            {profile.github}@portfolios:<span className={styles.path}>{cwd}</span>$
           </span>
           <input
             ref={inputRef}

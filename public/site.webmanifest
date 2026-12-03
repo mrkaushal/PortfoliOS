@@ -1,7 +1,7 @@
 {
-  "name": "Kaushal Patel — Portfolio",
-  "short_name": "Kaushal Patel",
-  "description": "VS Code themed portfolio of Kaushal Patel, data enthusiast and full-stack developer.",
+  "name": "PortfoliOS — Kaushal Patel",
+  "short_name": "PortfoliOS",
+  "description": "PortfoliOS: the VS Code-inspired portfolio of Kaushal Patel, data enthusiast and full-stack developer.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1f1f1f",

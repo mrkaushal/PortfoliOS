@@ -20,9 +20,9 @@ import experience from './experience';
 import education from './education';
 import skills from './skills';
 import socials from './socials';
-import { projects, tagColors } from './projects';
+import { projects, tagColors, tagColor } from './projects';
 
-export { site, profile, experience, education, skills, socials, projects, tagColors };
+export { site, profile, experience, education, skills, socials, projects, tagColors, tagColor };
 export { files, settingsFile, allFiles, findFile } from './navigation';
 export type {
   SiteConfig,
@@ -33,6 +33,7 @@ export type {
   Skills,
   Social,
   Project,
+  ProjectCategory,
   FileEntry,
   Theme,
   ThemeType,

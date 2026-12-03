@@ -1,5 +1,5 @@
 {
-  "name": "vscode-portfolio",
+  "name": "portfolios",
   "version": "0.2.0",
   "private": true,
   "packageManager": "pnpm@12.26.0",

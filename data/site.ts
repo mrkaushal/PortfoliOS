@@ -9,13 +9,14 @@
  */
 import type { SiteConfig } from '../types/content';
 const site: SiteConfig = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://kaushalpatel.info').replace(/\/$/, ''),
-  name: 'Kaushal Patel',
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://web.kaushalpatel.com').replace(/\/$/, ''),
+  // Product name of this site (og:site_name, web app name). Page titles still use your name.
+  name: 'PortfoliOS',
   // %s is replaced by the page title, e.g. "About · Kaushal Patel"
   titleTemplate: '%s · Kaushal Patel',
   defaultTitle: 'Kaushal Patel — Data Enthusiast & Full-Stack Developer',
   description:
-    'Portfolio of Kaushal Patel, a data enthusiast and full-stack developer working with Python, Django, Next.js and data analysis. Explore projects, experience, articles and resume in a VS Code themed site.',
+    'Portfolio of Kaushal Patel, a data enthusiast and full-stack developer working with Python, Django, Next.js and data analysis. Explore projects, experience, articles and resume in PortfoliOS, a VS Code-inspired portfolio.',
   keywords: [
     'Kaushal Patel',
     'Kaushal Patel portfolio',
@@ -26,6 +27,7 @@ const site: SiteConfig = {
     'Next.js developer',
     'web developer India',
     'VS Code portfolio',
+    'PortfoliOS',
   ],
   locale: 'en_IN',
   language: 'en',

@@ -1,6 +1,6 @@
-# VS Code Portfolio
+# PortfoliOS
 
-A Visual Studio Code–themed developer portfolio built with **Next.js**, **TypeScript** and **Tailwind CSS**.
+A portfolio that works like an operating system: a VS Code–inspired developer portfolio built with **Next.js**, **TypeScript** and **Tailwind CSS**.
 It has a working terminal, a command palette (`Ctrl+Shift+P`), closable tabs, 10 colour themes
 (including **Kaushal Light** to match kaushalpatel.com), and a settings page that changes the site.
 
@@ -60,6 +60,7 @@ environment variable — canonical URLs, the sitemap and share cards all use it.
 | `NEXT_PUBLIC_SITE_URL` | Public URL of the site (overrides `data/site.ts`) |
 | `NOTION_API_TOKEN`, `NOTION_DATABASE_ID` | Contact form → saves messages to a Notion database |
 | `DEV_TO_API_KEY` | Optional; adds view counts to articles |
+| `GITHUB_TOKEN` | Optional; raises the GitHub API rate limit for the `/github` page (a token with no scopes is enough) |
 
 ## Project structure
 

@@ -16,6 +16,7 @@ import {
   VscChromeClose,
 } from 'react-icons/vsc';
 import { useUI } from './UIContext';
+import { useDevice, formatShortcut } from './usePlatform';
 import { files, profile } from '../data';
 
 type MenuItem = { separator: true } | { separator?: false; label: string; shortcut?: string; action: () => void };
@@ -51,6 +52,11 @@ const Titlebar = () => {
   } = useUI();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [fullscreen, setFullscreen] = useState(false);
+  const device = useDevice();
+  const platform = device?.platform ?? null;
+  // Phones and tablets get no window controls — there is no window to close or resize.
+  const showControls = Boolean(device && !device.mobile);
+  const key = (shortcut: string) => formatShortcut(shortcut, platform);
   const menuRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -123,10 +129,19 @@ const Titlebar = () => {
   };
 
   return (
-    <header className="relative z-40 flex h-[35px] shrink-0 items-center border-b border-line bg-titlebar text-[13px] text-titlebar-fg">
-      <div className="flex items-center px-2.5">
-        <Image src="/vscode_icon.svg" alt="VS Code" height={16} width={16} />
-      </div>
+    <header
+      className="relative z-40 flex h-[35px] shrink-0 items-center border-b border-line bg-titlebar text-[13px] text-titlebar-fg"
+      data-platform={platform ?? undefined}
+      data-mobile={device?.mobile ? '' : undefined}
+    >
+      {showControls && platform === 'mac' ? (
+        <MacControls fullscreen={fullscreen} onMaximize={toggleFullscreen} onClose={onClose} />
+      ) : (
+        // VS Code on macOS shows no app icon in the title bar; Windows/Linux do.
+        <div className="flex items-center px-2.5">
+          <Image src="/vscode_icon.svg" alt="VS Code" height={16} width={16} />
+        </div>
+      )}
 
       <nav ref={menuRef} className="hidden items-center lg:flex" aria-label="Menu bar">
         {Object.entries(menus).map(([name, items]) => (
@@ -163,7 +178,7 @@ const Titlebar = () => {
                         }}
                       >
                         <span>{item.label}</span>
-                        {item.shortcut && <span className="opacity-70">{item.shortcut}</span>}
+                        {item.shortcut && <span className="opacity-70">{key(item.shortcut)}</span>}
                       </button>
                     </li>
                   )
@@ -188,49 +203,113 @@ const Titlebar = () => {
           className="flex h-[24px] w-full max-w-[420px] items-center justify-center gap-2 truncate rounded-md border border-input-border bg-input px-3 text-xs text-muted hover:border-accent hover:text-editor-fg"
         >
           <VscSearch size={14} className="shrink-0" />
-          <span className="truncate">{profile.name} — portfolio</span>
+          <span className="truncate">{profile.name} — PortfoliOS</span>
         </button>
       </div>
 
       <div className="flex items-center">
         <div className="hidden items-center gap-0.5 pr-2 md:flex">
-          <IconButton label="Toggle Primary Side Bar (Ctrl+B)" onClick={toggleExplorer}>
+          <IconButton label={`Toggle Primary Side Bar (${key('Ctrl+B')})`} onClick={toggleExplorer}>
             {explorerOpen ? <VscLayoutSidebarLeft size={16} /> : <VscLayoutSidebarLeftOff size={16} />}
           </IconButton>
-          <IconButton label="Toggle Panel (Ctrl+`)" onClick={toggleTerminal}>
+          <IconButton label={`Toggle Panel (${key('Ctrl+`')})`} onClick={toggleTerminal}>
             {terminalOpen ? <VscLayoutPanel size={16} /> : <VscLayoutPanelOff size={16} />}
           </IconButton>
         </div>
-        <a
-          href="https://google.com"
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Minimize"
-          title="Minimize"
-          className="flex h-[35px] w-[46px] items-center justify-center hover:bg-list-hover"
-        >
-          <VscChromeMinimize size={16} />
-        </a>
-        <button
-          type="button"
-          aria-label={fullscreen ? 'Restore' : 'Maximize'}
-          title={fullscreen ? 'Restore' : 'Maximize'}
-          onClick={toggleFullscreen}
-          className="flex h-[35px] w-[46px] items-center justify-center hover:bg-list-hover"
-        >
-          {fullscreen ? <VscChromeRestore size={16} /> : <VscChromeMaximize size={16} />}
-        </button>
-        <button
-          type="button"
-          aria-label="Close"
-          title="Close"
-          onClick={onClose}
-          className="flex h-[35px] w-[46px] items-center justify-center hover:bg-[#e81123] hover:text-white"
-        >
-          <VscChromeClose size={16} />
-        </button>
+        {showControls && platform !== 'mac' && (
+          <WindowsControls fullscreen={fullscreen} onMaximize={toggleFullscreen} onClose={onClose} />
+        )}
       </div>
     </header>
+  );
+};
+
+interface ControlsProps {
+  fullscreen: boolean;
+  onMaximize: () => void;
+  onClose: () => void;
+}
+
+// Minimize opens a new tab (a browser page can't minimise its own window).
+const MINIMIZE_URL = 'https://google.com';
+
+/* Windows / Linux: square caption buttons on the right; close turns red on hover. */
+const WindowsControls = ({ fullscreen, onMaximize, onClose }: ControlsProps) => (
+  <div className="flex items-center">
+    <a
+      href={MINIMIZE_URL}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Minimize"
+      title="Minimize"
+      className="flex h-[35px] w-[46px] items-center justify-center hover:bg-list-hover"
+    >
+      <VscChromeMinimize size={16} />
+    </a>
+    <button
+      type="button"
+      aria-label={fullscreen ? 'Restore' : 'Maximize'}
+      title={fullscreen ? 'Restore' : 'Maximize'}
+      onClick={onMaximize}
+      className="flex h-[35px] w-[46px] items-center justify-center hover:bg-list-hover"
+    >
+      {fullscreen ? <VscChromeRestore size={16} /> : <VscChromeMaximize size={16} />}
+    </button>
+    <button
+      type="button"
+      aria-label="Close"
+      title="Close"
+      onClick={onClose}
+      className="flex h-[35px] w-[46px] items-center justify-center hover:bg-[#e81123] hover:text-white"
+    >
+      <VscChromeClose size={16} />
+    </button>
+  </div>
+);
+
+/* macOS / iOS: "traffic light" buttons on the left — close, minimise, full screen.
+   The glyphs appear when hovering the group, like on a real Mac. */
+const MacControls = ({ fullscreen, onMaximize, onClose }: ControlsProps) => {
+  const light =
+    'flex h-3 w-3 items-center justify-center rounded-full border text-[9px] font-bold leading-none text-black/60';
+  const glyph = 'opacity-0 transition-opacity group-hover:opacity-100';
+  return (
+    <div className="group flex items-center gap-2 pl-3 pr-2">
+      <button
+        type="button"
+        aria-label="Close"
+        title="Close"
+        onClick={onClose}
+        className={`${light} border-[#e0443e] bg-[#ff5f57]`}
+      >
+        <span className={glyph} aria-hidden="true">✕</span>
+      </button>
+      <a
+        href={MINIMIZE_URL}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Minimize"
+        title="Minimize"
+        className={`${light} border-[#dea123] bg-[#febc2e]`}
+      >
+        <span className={`${glyph} -mt-px`} aria-hidden="true">−</span>
+      </a>
+      <button
+        type="button"
+        aria-label={fullscreen ? 'Exit Full Screen' : 'Enter Full Screen'}
+        title={fullscreen ? 'Exit Full Screen' : 'Enter Full Screen'}
+        onClick={onMaximize}
+        className={`${light} border-[#1aab29] bg-[#28c840]`}
+      >
+        <svg viewBox="0 0 10 10" className={`h-[7px] w-[7px] ${glyph}`} aria-hidden="true">
+          {fullscreen ? (
+            <path d="M4.5 0.5v4h-4zM5.5 9.5v-4h4z" fill="currentColor" />
+          ) : (
+            <path d="M0.5 9.5v-5l5 5zM9.5 0.5v5l-5-5z" fill="currentColor" />
+          )}
+        </svg>
+      </button>
+    </div>
   );
 };
 

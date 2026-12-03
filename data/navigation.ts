@@ -64,7 +64,7 @@ export const settingsFile: FileEntry = {
   path: '/settings',
   icon: '/json_icon.svg',
   title: 'Settings',
-  description: 'Customise this VS Code themed portfolio: colour theme, fonts, motion and layout.',
+  description: 'Customise PortfoliOS: colour theme, fonts, motion and layout.',
 };
 
 export const allFiles: FileEntry[] = [...files, settingsFile];
