@@ -1,9 +1,44 @@
 # PortfoliOS
 
+![PortfoliOS — Kaushal Patel, Data Enthusiast & Full-Stack Developer](public/og-image.png)
+
 A portfolio that works like an operating system: a VS Code–inspired developer portfolio built with **Next.js**, **TypeScript** and **Tailwind CSS**.
 It has a working terminal, a command palette (`Ctrl+Shift+P`), closable tabs, 10 colour themes
 (including **Kaushal Light** to match kaushalpatel.com), a settings page that changes the site, and an
 Articles feed that pulls your latest blog articles from RSS alongside your LinkedIn posts.
+
+## Screenshots
+
+![Home page in the Dark Modern theme: explorer, tabs, hero and an animated kaushal.js editor window](docs/screenshots/home.png)
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/articles.png" alt="Articles page: latest blog articles with search, tag filters and a featured post" />
+      <p align="center"><b>Articles</b>: newest blog and LinkedIn posts, searchable by tag</p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/projects.png" alt="Projects page: project cards with screenshots, tech tags and category filters" />
+      <p align="center"><b>Projects</b>: filter by category, with case studies and demos</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/terminal.png" alt="Built-in terminal running neofetch and the articles command" />
+      <p align="center"><b>Terminal</b>: <code>neofetch</code>, <code>articles</code>, <code>theme</code> and more (<code>Ctrl+`</code>)</p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/command-palette.png" alt="Command palette listing commands such as Color Theme, Toggle Terminal and Articles" />
+      <p align="center"><b>Command palette</b>: every action in one place (<code>Ctrl+Shift+P</code>)</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <img src="docs/screenshots/theme-kaushal-light.png" alt="Home page in the Kaushal Light theme with serif headings on a warm cream background" />
+      <p align="center"><b>Themes</b>: 10 colour themes, including Kaushal Light to match kaushalpatel.com</p>
+    </td>
+  </tr>
+</table>
 
 ## Getting started
 
