@@ -1,197 +1,263 @@
-/* GitHub Dark */
-:root {
-  --main-bg: #24292e;
-  --bg-text: rgba(56, 58, 61, 0.35);
-  --text-color: #efefef;
-  --accent-color: #f9826c;
-  --titlebar-bg: #1f2428;
-  --titlebar-text-color: #ffffff;
-  --sidebar-bg: #24292e;
-  --sidebar-hover-bg: #1f2428;
-  --explorer-bg: #1f2428;
-  --explorer-text-color: #ffffff;
-  --explorer-hover-bg: #24292e;
-  --explorer-border: #161a1d;
-  --tabs-bg: #1f2428;
-  --tab-bg: #1f2428;
-  --tab-text-color: #ffffff;
-  --tab-active-bg: #24292e;
-  --tab-border: #24292e;
-  --bottombar-bg: #24292e;
-  --bottombar-border: #1b1f23;
-  --button-bg: #176f2c;
-  --button-text: #dcffe4;
-  --bottombar-hover-bg: #4f4f52;
-  --scrollbar-track-bg: #24292e;
-  --scrollbar-thumb-bg: #333536;
-  --article-bg: #1f2428;
+/*
+ * Workbench themes. Each theme sets the same variables, which Tailwind maps
+ * to colour utilities in tailwind.config.js (bg-editor, text-accent, ...).
+ * Theme metadata for the Settings page lives in data/themes.js.
+ */
+
+/* ---------- Dark Modern (VS Code default) ---------- */
+:root,
+[data-theme='dark-modern'] {
+  color-scheme: dark;
+  --font-ui: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+  --font-display: var(--font-ui);
+  --titlebar-bg: #181818; --titlebar-fg: #cccccc;
+  --activity-bg: #181818; --activity-fg: #d7d7d7; --activity-inactive: #868686;
+  --activity-indicator: #0078d4; --activity-badge: #0078d4;
+  --sidebar-bg: #181818; --sidebar-fg: #cccccc;
+  --list-hover: #2a2d2e; --list-active: #37373d; --list-active-fg: #ffffff;
+  --editor-bg: #1f1f1f; --editor-fg: #cccccc;
+  --tabs-bg: #181818; --tab-bg: #181818; --tab-fg: #9d9d9d;
+  --tab-active-bg: #1f1f1f; --tab-active-fg: #ffffff; --tab-border: #2b2b2b;
+  --accent: #0078d4; --accent-fg: #ffffff;
+  --status-bg: #181818; --status-fg: #cccccc; --status-hover: #2b2b2b;
+  --panel-bg: #181818;
+  --widget-bg: #202020; --widget-border: #313131;
+  --input-bg: #313131; --input-border: #3c3c3c;
+  --button-bg: #0078d4; --button-fg: #ffffff; --button-hover: #026ec1;
+  --border: #2b2b2b; --muted: #9d9d9d; --heading: #e7e7e7; --link: #4daafc;
+  --syn-keyword: #569cd6; --syn-string: #ce9178; --syn-function: #dcdcaa;
+  --syn-property: #9cdcfe; --syn-comment: #6a9955; --syn-number: #b5cea8;
+  --syn-tag: #569cd6; --syn-punct: #808080;
+  --term-green: #23d18b; --term-blue: #3b8eea; --term-red: #f14c4c; --term-yellow: #e5e510;
+  --scroll-thumb: rgba(121, 121, 121, 0.4); --shadow: rgba(0, 0, 0, 0.36);
 }
 
-/* Dracula */
+/* ---------- GitHub Dark ---------- */
+[data-theme='github-dark'] {
+  color-scheme: dark;
+  --titlebar-bg: #010409; --titlebar-fg: #e6edf3;
+  --activity-bg: #010409; --activity-fg: #e6edf3; --activity-inactive: #7d8590;
+  --activity-indicator: #f78166; --activity-badge: #1f6feb;
+  --sidebar-bg: #010409; --sidebar-fg: #e6edf3;
+  --list-hover: #161b22; --list-active: #21262d; --list-active-fg: #e6edf3;
+  --editor-bg: #0d1117; --editor-fg: #e6edf3;
+  --tabs-bg: #010409; --tab-bg: #010409; --tab-fg: #7d8590;
+  --tab-active-bg: #0d1117; --tab-active-fg: #e6edf3; --tab-border: #30363d;
+  --accent: #f78166; --accent-fg: #0d1117;
+  --status-bg: #0d1117; --status-fg: #7d8590; --status-hover: #21262d;
+  --panel-bg: #010409;
+  --widget-bg: #161b22; --widget-border: #30363d;
+  --input-bg: #0d1117; --input-border: #30363d;
+  --button-bg: #238636; --button-fg: #ffffff; --button-hover: #2ea043;
+  --border: #30363d; --muted: #7d8590; --heading: #e6edf3; --link: #2f81f7;
+  --syn-keyword: #ff7b72; --syn-string: #a5d6ff; --syn-function: #d2a8ff;
+  --syn-property: #79c0ff; --syn-comment: #8b949e; --syn-number: #79c0ff;
+  --syn-tag: #7ee787; --syn-punct: #e6edf3;
+  --term-green: #56d364; --term-blue: #58a6ff; --term-red: #ff7b72; --term-yellow: #e3b341;
+  --scroll-thumb: rgba(110, 118, 129, 0.4); --shadow: rgba(1, 4, 9, 0.6);
+}
+
+/* ---------- Dracula ---------- */
 [data-theme='dracula'] {
-  --main-bg: #282a36;
-  --bg-text: #313340;
-  --text-color: #efefef;
-  --accent-color: #bd93f9;
-  --titlebar-bg: #1e1f29;
-  --titlebar-text-color: #ffffff;
-  --sidebar-bg: #343746;
-  --sidebar-hover-bg: #3c3d51;
-  --explorer-bg: #21222c;
-  --explorer-text-color: #ffffff;
-  --explorer-hover-bg: #313241;
-  --explorer-border: #161a1d;
-  --tabs-bg: #191a21;
-  --tab-bg: #21222c;
-  --tab-active-bg: #282a36;
-  --tab-border: #191a21;
-  --bottombar-bg: #191a21;
-  --bottombar-border: #191a21;
-  --button-bg: #44475a;
-  --button-text: #f8f8f2;
-  --bottombar-hover-bg: #4f4f52;
-  --scrollbar-track-bg: #282a36;
-  --scrollbar-thumb-bg: #454647;
-  --article-bg: #21222c;
+  color-scheme: dark;
+  --titlebar-bg: #21222c; --titlebar-fg: #f8f8f2;
+  --activity-bg: #343746; --activity-fg: #f8f8f2; --activity-inactive: #6272a4;
+  --activity-indicator: #ff79c6; --activity-badge: #ff79c6;
+  --sidebar-bg: #21222c; --sidebar-fg: #f8f8f2;
+  --list-hover: #2e303e; --list-active: #44475a; --list-active-fg: #f8f8f2;
+  --editor-bg: #282a36; --editor-fg: #f8f8f2;
+  --tabs-bg: #191a21; --tab-bg: #21222c; --tab-fg: #6272a4;
+  --tab-active-bg: #282a36; --tab-active-fg: #f8f8f2; --tab-border: #191a21;
+  --accent: #bd93f9; --accent-fg: #282a36;
+  --status-bg: #191a21; --status-fg: #f8f8f2; --status-hover: #343746;
+  --panel-bg: #282a36;
+  --widget-bg: #21222c; --widget-border: #44475a;
+  --input-bg: #282a36; --input-border: #44475a;
+  --button-bg: #44475a; --button-fg: #f8f8f2; --button-hover: #6272a4;
+  --border: #191a21; --muted: #6272a4; --heading: #f8f8f2; --link: #8be9fd;
+  --syn-keyword: #ff79c6; --syn-string: #f1fa8c; --syn-function: #50fa7b;
+  --syn-property: #8be9fd; --syn-comment: #6272a4; --syn-number: #bd93f9;
+  --syn-tag: #ff79c6; --syn-punct: #f8f8f2;
+  --term-green: #50fa7b; --term-blue: #bd93f9; --term-red: #ff5555; --term-yellow: #f1fa8c;
+  --scroll-thumb: rgba(98, 114, 164, 0.4); --shadow: rgba(0, 0, 0, 0.5);
 }
 
-/* Ayu Dark */
-[data-theme='ayu-dark'] {
-  --main-bg: #0a0e14;
-  --bg-text: #101620;
-  --text-color: #efefef;
-  --accent-color: #e6b450;
-  --titlebar-bg: #1f2428;
-  --titlebar-text-color: #ffffff;
-  --sidebar-bg: #0a0e14;
-  --sidebar-hover-bg: #00010a;
-  --explorer-bg: #0a0e14;
-  --explorer-text-color: #ffffff;
-  --explorer-hover-bg: #00010a;
-  --explorer-border: transparent;
-  --tabs-bg: #0a0e14;
-  --tab-bg: #0a0e14;
-  --tab-active-bg: #0a0e14;
-  --tab-border: transparent;
-  --bottombar-bg: #0a0e14;
-  --bottombar-border: transparent;
-  --button-bg: #e6b450;
-  --button-text: #0a0e14;
-  --bottombar-hover-bg: #4f4f52;
-  --scrollbar-track-bg: #0a0e14;
-  --scrollbar-thumb-bg: #454647;
-  --article-bg: #10121a;
+/* ---------- One Dark Pro ---------- */
+[data-theme='one-dark'] {
+  color-scheme: dark;
+  --titlebar-bg: #282c34; --titlebar-fg: #9da5b4;
+  --activity-bg: #282c34; --activity-fg: #d7dae0; --activity-inactive: #6b717d;
+  --activity-indicator: #4d78cc; --activity-badge: #4d78cc;
+  --sidebar-bg: #21252b; --sidebar-fg: #abb2bf;
+  --list-hover: #2c313a; --list-active: #323842; --list-active-fg: #d7dae0;
+  --editor-bg: #282c34; --editor-fg: #abb2bf;
+  --tabs-bg: #21252b; --tab-bg: #21252b; --tab-fg: #9da5b4;
+  --tab-active-bg: #282c34; --tab-active-fg: #dcdcdc; --tab-border: #181a1f;
+  --accent: #528bff; --accent-fg: #ffffff;
+  --status-bg: #21252b; --status-fg: #9da5b4; --status-hover: #2c313a;
+  --panel-bg: #21252b;
+  --widget-bg: #21252b; --widget-border: #3e4452;
+  --input-bg: #1d1f23; --input-border: #3e4452;
+  --button-bg: #404754; --button-fg: #ffffff; --button-hover: #4d78cc;
+  --border: #181a1f; --muted: #7f848e; --heading: #e6e6e6; --link: #61afef;
+  --syn-keyword: #c678dd; --syn-string: #98c379; --syn-function: #61afef;
+  --syn-property: #e06c75; --syn-comment: #7f848e; --syn-number: #d19a66;
+  --syn-tag: #e06c75; --syn-punct: #abb2bf;
+  --term-green: #8cc265; --term-blue: #4aa5f0; --term-red: #e05561; --term-yellow: #d18f52;
+  --scroll-thumb: rgba(78, 86, 102, 0.5); --shadow: rgba(0, 0, 0, 0.4);
 }
 
-/* Ayu Mirage */
-[data-theme='ayu-mirage'] {
-  --main-bg: #1f2430;
-  --bg-text: #21242b;
-  --text-color: #efefef;
-  --accent-color: #e6b450;
-  --titlebar-bg: #1f2428;
-  --titlebar-text-color: #ffffff;
-  --sidebar-bg: #1f2430;
-  --sidebar-hover-bg: #191e2a;
-  --explorer-bg: #1f2430;
-  --explorer-hover-bg: #191e2a;
-  --explorer-border: transparent;
-  --tabs-bg: #1f2430;
-  --tab-bg: #1f2430;
-  --tab-active-bg: #1f2430;
-  --tab-border: transparent;
-  --bottombar-bg: #1f2430;
-  --bottombar-border: transparent;
-  --button-bg: #e6b450;
-  --button-text: #1f2430;
-  --bottombar-hover-bg: #4f4f52;
-  --scrollbar-track-bg: #1f2430;
-  --scrollbar-thumb-bg: #454647;
-  --article-bg: #252e3d;
+/* ---------- Monokai ---------- */
+[data-theme='monokai'] {
+  color-scheme: dark;
+  --titlebar-bg: #1e1f1c; --titlebar-fg: #cccccc;
+  --activity-bg: #272822; --activity-fg: #ffffff; --activity-inactive: #75715e;
+  --activity-indicator: #f8f8f2; --activity-badge: #75715e;
+  --sidebar-bg: #1e1f1c; --sidebar-fg: #f8f8f2;
+  --list-hover: #3e3d32; --list-active: #75715e; --list-active-fg: #ffffff;
+  --editor-bg: #272822; --editor-fg: #f8f8f2;
+  --tabs-bg: #1e1f1c; --tab-bg: #34352f; --tab-fg: #cccccc;
+  --tab-active-bg: #272822; --tab-active-fg: #ffffff; --tab-border: #1e1f1c;
+  --accent: #a6e22e; --accent-fg: #272822;
+  --status-bg: #414339; --status-fg: #ffffff; --status-hover: #75715e;
+  --panel-bg: #1e1f1c;
+  --widget-bg: #1e1f1c; --widget-border: #414339;
+  --input-bg: #414339; --input-border: #75715e;
+  --button-bg: #75715e; --button-fg: #ffffff; --button-hover: #90908a;
+  --border: #1e1f1c; --muted: #90908a; --heading: #f8f8f2; --link: #66d9ef;
+  --syn-keyword: #f92672; --syn-string: #e6db74; --syn-function: #a6e22e;
+  --syn-property: #66d9ef; --syn-comment: #88846f; --syn-number: #ae81ff;
+  --syn-tag: #f92672; --syn-punct: #f8f8f2;
+  --term-green: #a6e22e; --term-blue: #66d9ef; --term-red: #f92672; --term-yellow: #e6db74;
+  --scroll-thumb: rgba(117, 113, 94, 0.5); --shadow: rgba(0, 0, 0, 0.5);
 }
 
-/* Nord */
+/* ---------- Nord ---------- */
 [data-theme='nord'] {
-  --main-bg: #2e3440;
-  --bg-text: #3b414d;
-  --text-color: #efefef;
-  --accent-color: #88c0d0;
-  --titlebar-bg: #1f2428;
-  --titlebar-text-color: #ffffff;
-  --sidebar-bg: #2e3440;
-  --sidebar-hover-bg: #434c5e;
-  --explorer-bg: #2e3440;
-  --explorer-hover-bg: #434c5e;
-  --explorer-border: rgba(136, 192, 208, 0.2);
-  --tabs-bg: #2e3440;
-  --tab-bg: #2e3440;
-  --tab-active-bg: #3b4252;
-  --tab-border: transparent;
-  --bottombar-bg: #3b4252;
-  --bottombar-border: transparent;
-  --button-bg: #434c5e;
-  --button-text: #d8dee9;
-  --bottombar-hover-bg: #4f4f52;
-  --scrollbar-track-bg: #2e3440;
-  --scrollbar-thumb-bg: #454647;
-  --article-bg: #363f50;
+  color-scheme: dark;
+  --titlebar-bg: #2e3440; --titlebar-fg: #d8dee9;
+  --activity-bg: #2e3440; --activity-fg: #d8dee9; --activity-inactive: #616e88;
+  --activity-indicator: #88c0d0; --activity-badge: #88c0d0;
+  --sidebar-bg: #2e3440; --sidebar-fg: #d8dee9;
+  --list-hover: #3b4252; --list-active: #434c5e; --list-active-fg: #eceff4;
+  --editor-bg: #2e3440; --editor-fg: #d8dee9;
+  --tabs-bg: #2e3440; --tab-bg: #2e3440; --tab-fg: #7b88a1;
+  --tab-active-bg: #3b4252; --tab-active-fg: #eceff4; --tab-border: #3b4252;
+  --accent: #88c0d0; --accent-fg: #2e3440;
+  --status-bg: #3b4252; --status-fg: #d8dee9; --status-hover: #434c5e;
+  --panel-bg: #2e3440;
+  --widget-bg: #3b4252; --widget-border: #4c566a;
+  --input-bg: #3b4252; --input-border: #4c566a;
+  --button-bg: #434c5e; --button-fg: #eceff4; --button-hover: #4c566a;
+  --border: #3b4252; --muted: #7b88a1; --heading: #eceff4; --link: #88c0d0;
+  --syn-keyword: #81a1c1; --syn-string: #a3be8c; --syn-function: #88c0d0;
+  --syn-property: #8fbcbb; --syn-comment: #616e88; --syn-number: #b48ead;
+  --syn-tag: #81a1c1; --syn-punct: #eceff4;
+  --term-green: #a3be8c; --term-blue: #81a1c1; --term-red: #bf616a; --term-yellow: #ebcb8b;
+  --scroll-thumb: rgba(76, 86, 106, 0.6); --shadow: rgba(0, 0, 0, 0.3);
 }
 
-/* Night Owl */
+/* ---------- Night Owl ---------- */
 [data-theme='night-owl'] {
-  --main-bg: #011627;
-  --bg-text: #031d33;
-  --text-color: #89a4bb;
-  --accent-color: rgb(95, 126, 151);
-  --titlebar-bg: #011627;
-  --titlebar-text-color: #ffffff;
-  --sidebar-bg: #011627;
-  --sidebar-hover-bg: #0e293f;
-  --explorer-bg: #011627;
-  --explorer-text-color: #ffffff;
-  --explorer-hover-bg: #0e293f;
-  --explorer-border: transparent;
-  --tabs-bg: #011627;
-  --tab-bg: #01111d;
-  --tab-active-bg: #0b2942;
-  --tab-border: rgb(39, 43, 59);
-  --bottombar-bg: #011627;
-  --bottombar-border: #262a39;
-  --button-bg: rgb(95, 126, 151);
-  --button-text: #fff;
-  --bottombar-hover-bg: #1b222f;
-  --scrollbar-track-bg: #011627;
-  --scrollbar-thumb-bg: #043254;
-  --article-bg: #031d33;
+  color-scheme: dark;
+  --titlebar-bg: #011627; --titlebar-fg: #eeefff;
+  --activity-bg: #011627; --activity-fg: #d6deeb; --activity-inactive: #5f7e97;
+  --activity-indicator: #7e57c2; --activity-badge: #44596b;
+  --sidebar-bg: #011627; --sidebar-fg: #89a4bb;
+  --list-hover: #0b2942; --list-active: #1d3b53; --list-active-fg: #ffffff;
+  --editor-bg: #011627; --editor-fg: #d6deeb;
+  --tabs-bg: #011627; --tab-bg: #01111d; --tab-fg: #5f7e97;
+  --tab-active-bg: #0b2942; --tab-active-fg: #d2dee7; --tab-border: #272b3b;
+  --accent: #7e57c2; --accent-fg: #ffffff;
+  --status-bg: #011627; --status-fg: #5f7e97; --status-hover: #0b2942;
+  --panel-bg: #011627;
+  --widget-bg: #021320; --widget-border: #122d42;
+  --input-bg: #0b253a; --input-border: #1d3b53;
+  --button-bg: #7e57c2; --button-fg: #ffffff; --button-hover: #8f6ad6;
+  --border: #122d42; --muted: #637777; --heading: #d6deeb; --link: #82aaff;
+  --syn-keyword: #c792ea; --syn-string: #ecc48d; --syn-function: #82aaff;
+  --syn-property: #7fdbca; --syn-comment: #637777; --syn-number: #f78c6c;
+  --syn-tag: #caece6; --syn-punct: #d6deeb;
+  --term-green: #22da6e; --term-blue: #82aaff; --term-red: #ef5350; --term-yellow: #addb67;
+  --scroll-thumb: rgba(8, 72, 107, 0.6); --shadow: rgba(1, 22, 39, 0.8);
 }
 
-/* Github Light */
-[data-theme='github-light'] {
-  --main-bg: #ffffff;
-  --bg-text: #9e9e9e;
-  --text-color: #a1a1a1;
-  --accent-color: rgb(98, 165, 220);
-  --name-text-color: #000000;
-  --bio-text-color: #000000;
-  --titlebar-bg: #e5e5e5;
-  --titlebar-text-color: #000000;
-  --sidebar-bg: #2c2c2c;
-  --sidebar-hover-bg: #ffffff;
-  --explorer-bg: #f3f3f3;
-  --explorer-text-color: #000000;
-  --explorer-hover-bg: #e4e6f1;
-  --explorer-border: transparent;
-  --tabs-bg: #f3f3f3;
-  --tab-bg: #ececec;
-  --tab-text-color: #000000;
-  --tab-active-bg: #ffffff;
-  --tab-border: rgb(248, 248, 248);
-  --bottombar-bg: #68217a;
-  --bottombar-border: #ffffff;
-  --button-bg: rgb(95, 126, 151);
-  --button-text: #000000;
-  --bottombar-hover-bg: #783b87;
-  --scrollbar-track-bg: #ffffff;
-  --scrollbar-thumb-bg: #929292;
-  --article-bg: #031d33;
+/* ---------- Ayu Dark ---------- */
+[data-theme='ayu-dark'] {
+  color-scheme: dark;
+  --titlebar-bg: #0b0e14; --titlebar-fg: #bfbdb6;
+  --activity-bg: #0b0e14; --activity-fg: #e6b450; --activity-inactive: #565b66;
+  --activity-indicator: #e6b450; --activity-badge: #e6b450;
+  --sidebar-bg: #0b0e14; --sidebar-fg: #acb6bf;
+  --list-hover: #131721; --list-active: #1c2230; --list-active-fg: #bfbdb6;
+  --editor-bg: #0d1017; --editor-fg: #bfbdb6;
+  --tabs-bg: #0b0e14; --tab-bg: #0b0e14; --tab-fg: #565b66;
+  --tab-active-bg: #0d1017; --tab-active-fg: #bfbdb6; --tab-border: #11151c;
+  --accent: #e6b450; --accent-fg: #0b0e14;
+  --status-bg: #0b0e14; --status-fg: #565b66; --status-hover: #131721;
+  --panel-bg: #0b0e14;
+  --widget-bg: #0f131a; --widget-border: #1e232b;
+  --input-bg: #0f131a; --input-border: #1e232b;
+  --button-bg: #e6b450; --button-fg: #0b0e14; --button-hover: #e1af4b;
+  --border: #11151c; --muted: #626a73; --heading: #e6e1cf; --link: #e6b450;
+  --syn-keyword: #ff8f40; --syn-string: #aad94c; --syn-function: #ffb454;
+  --syn-property: #39bae6; --syn-comment: #626a73; --syn-number: #d2a6ff;
+  --syn-tag: #39bae6; --syn-punct: #bfbdb6;
+  --term-green: #7fd962; --term-blue: #53bdfa; --term-red: #ea6c73; --term-yellow: #f9af4f;
+  --scroll-thumb: rgba(86, 91, 102, 0.4); --shadow: rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Kaushal Light (matches kaushalpatel.com) ---------- */
+[data-theme='kaushal-light'] {
+  color-scheme: light;
+  --font-ui: 'Jost', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --titlebar-bg: #ebe5d9; --titlebar-fg: #141a2e;
+  --activity-bg: #141a2e; --activity-fg: #f7f4ee; --activity-inactive: #8b909b;
+  --activity-indicator: #c9a774; --activity-badge: #a2804f;
+  --sidebar-bg: #f0ebe2; --sidebar-fg: #4c5163;
+  --list-hover: #e8e1d4; --list-active: #e4d6bf; --list-active-fg: #141a2e;
+  --editor-bg: #f7f4ee; --editor-fg: #4c5163;
+  --tabs-bg: #ebe5d9; --tab-bg: #ebe5d9; --tab-fg: #626776;
+  --tab-active-bg: #f7f4ee; --tab-active-fg: #141a2e; --tab-border: #ddd5c6;
+  --accent: #a2804f; --accent-fg: #fffdf9;
+  --status-bg: #80623a; --status-fg: #fffdf9; --status-hover: #6b5230;
+  --panel-bg: #f3efe7;
+  --widget-bg: #fffdf9; --widget-border: #e3ddd1;
+  --input-bg: #fffdf9; --input-border: #d9d2c4;
+  --button-bg: #80623a; --button-fg: #ffffff; --button-hover: #6b5230;
+  --border: #e3ddd1; --muted: #626776; --heading: #141a2e; --link: #7a5c32;
+  --syn-keyword: #7a5c32; --syn-string: #3a7d55; --syn-function: #2d4a8a;
+  --syn-property: #b4572e; --syn-comment: #9a9eaa; --syn-number: #8a5a9e;
+  --syn-tag: #2d4a8a; --syn-punct: #4c5163;
+  --term-green: #2e7d4f; --term-blue: #2d4a8a; --term-red: #c2410c; --term-yellow: #8a6a3a;
+  --scroll-thumb: rgba(20, 26, 46, 0.18); --shadow: rgba(20, 26, 46, 0.12);
+}
+
+/* ---------- Kaushal Dark (kaushalpatel.com dark mode) ---------- */
+[data-theme='kaushal-dark'] {
+  color-scheme: dark;
+  --font-ui: 'Jost', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --titlebar-bg: #0a0e1b; --titlebar-fg: #e9e4d8;
+  --activity-bg: #0a0e1b; --activity-fg: #e9e4d8; --activity-inactive: #6b7083;
+  --activity-indicator: #c9a774; --activity-badge: #c9a774;
+  --sidebar-bg: #0f1426; --sidebar-fg: #a9adbb;
+  --list-hover: #161c30; --list-active: #1f2740; --list-active-fg: #e9e4d8;
+  --editor-bg: #0d1222; --editor-fg: #b9bbc5;
+  --tabs-bg: #0a0e1b; --tab-bg: #0a0e1b; --tab-fg: #6b7083;
+  --tab-active-bg: #0d1222; --tab-active-fg: #e9e4d8; --tab-border: #1a2034;
+  --accent: #c9a774; --accent-fg: #0d1222;
+  --status-bg: #c9a774; --status-fg: #0d1222; --status-hover: #b8945f;
+  --panel-bg: #0a0e1b;
+  --widget-bg: #131a2e; --widget-border: #222a40;
+  --input-bg: #131a2e; --input-border: #2a3248;
+  --button-bg: #c9a774; --button-fg: #0d1222; --button-hover: #d8b885;
+  --border: #1a2034; --muted: #8b90a0; --heading: #e9e4d8; --link: #c9a774;
+  --syn-keyword: #c9a774; --syn-string: #6fcf97; --syn-function: #8fb4ff;
+  --syn-property: #ff8c7a; --syn-comment: #5d6378; --syn-number: #d2a6ff;
+  --syn-tag: #8fb4ff; --syn-punct: #a9adbb;
+  --term-green: #6fcf97; --term-blue: #8fb4ff; --term-red: #ff8c7a; --term-yellow: #c9a774;
+  --scroll-thumb: rgba(233, 228, 216, 0.15); --shadow: rgba(0, 0, 0, 0.5);
 }

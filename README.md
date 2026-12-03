@@ -1,0 +1,73 @@
+# VS Code Portfolio
+
+A Visual Studio Code–themed developer portfolio built with **Next.js**, **TypeScript** and **Tailwind CSS**.
+It has a working terminal, a command palette (`Ctrl+Shift+P`), closable tabs, 10 colour themes
+(including **Kaushal Light** to match kaushalpatel.com), and a settings page that changes the site.
+
+## Getting started
+
+Requires **Node.js 18+** and **[pnpm](https://pnpm.io)** (`npm install -g pnpm`).
+
+```bash
+pnpm install      # install dependencies
+pnpm dev          # http://localhost:3000
+pnpm build        # production build (also type-checks)
+pnpm start        # serve the production build
+pnpm typecheck    # TypeScript check only
+```
+
+> `pnpm dev`/`build`/`start` run through `scripts/next.js`, which lets Next.js 12 run on
+> Node 25+ and avoids a Windows drive-letter casing issue. You don't need to do anything special.
+
+## Editing your content
+
+**All content lives in [`data/`](data/)** — you shouldn't need to touch any components.
+Every file is typed (see [`types/content.ts`](types/content.ts)), so your editor will
+autocomplete fields and flag mistakes.
+
+| File | What it controls |
+| --- | --- |
+| `data/profile.ts` | Name, rotating roles, tagline, summary, location, time zone, email, availability status, GitHub/dev.to usernames, resume links |
+| `data/experience.ts` | Work history (`end: null` = present) |
+| `data/education.ts` | Education history |
+| `data/skills.ts` | Skill groups — add/rename groups freely |
+| `data/projects.ts` | Projects (`featured: true` shows on the home page first) and tag colours |
+| `data/socials.ts` | Social/contact links |
+| `data/site.ts` | **SEO:** site URL, titles, description, keywords, share image, Twitter handle |
+| `data/navigation.ts` | Pages shown as "files" + each page's SEO description |
+| `data/themes.ts` | Colour theme catalogue (palettes are in `styles/themes.css`) |
+| `data/settings.ts` | Options on the Settings page and their defaults |
+
+Images (logos, screenshots) go in [`public/`](public/). Remote image hosts must be listed in
+`next.config.js` → `images.domains`.
+
+## SEO
+
+- Per-page `<title>`, meta description, canonical URL, Open Graph and Twitter cards
+  ([`components/Seo.tsx`](components/Seo.tsx))
+- JSON-LD structured data: `Person`, `WebSite`, `WebPage`/`ProfilePage`, `BreadcrumbList`
+- `/sitemap.xml` and `/robots.txt` generated from `data/`
+- Resume available as real HTML (indexable) as well as the PDF
+- Share image: `public/og-image.png` (1200×630)
+
+**Set your real domain** in `data/site.ts` (`url`) or with the `NEXT_PUBLIC_SITE_URL`
+environment variable — canonical URLs, the sitemap and share cards all use it.
+
+## Environment variables
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public URL of the site (overrides `data/site.ts`) |
+| `NOTION_API_TOKEN`, `NOTION_DATABASE_ID` | Contact form → saves messages to a Notion database |
+| `DEV_TO_API_KEY` | Optional; adds view counts to articles |
+
+## Project structure
+
+```
+components/   UI: workbench (title bar, explorer, tabs, terminal, palette) + shared widgets
+data/         ← your content
+pages/        Next.js pages and API routes
+styles/       Tailwind entry + theme colour variables
+types/        TypeScript types for the content
+scripts/      Next.js launcher (Node compatibility)
+```

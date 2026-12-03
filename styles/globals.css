@@ -1,108 +1,165 @@
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+@layer base {
+  html,
+  body,
+  #__next {
+    height: 100%;
+  }
 
-/* Tags */
-.jekyll {
-  border: 0.1rem solid rgb(97, 218, 251);
-}
-.jekyll:hover {
-  background: rgba(97, 218, 251, 0.25);
-}
+  body {
+    @apply bg-editor text-editor-fg font-ui antialiased overflow-hidden;
+  }
 
-.netlify {
-  border: 0.1rem solid rgb(174, 197, 254);
-}
-.netlify:hover {
-  background: rgba(67, 116, 229, 0.25);
-}
+  h1, h2, h3, h4 {
+    @apply text-heading;
+  }
 
-.python {
-  border: 0.1rem solid rgb(131, 205, 41);
-}
-.python:hover {
-  background: rgba(131, 205, 41, 0.25);
-}
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
 
-.css {
-  border: 0.1rem solid rgb(67, 153, 52);
-}
-.css:hover {
-  background: rgba(67, 153, 52, 0.25);
-}
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) transparent;
+  }
 
-.html {
-  border: 0.1rem solid rgb(118, 74, 188);
-}
-.html:hover {
-  background: rgba(118, 74, 188, 0.25);
-}
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
 
-.django {
-  border: 0.1rem solid rgb(82, 143, 240);
-}
-.django:hover {
-  background: rgba(82, 143, 240, 0.25);
-}
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
 
-.bootstrap {
-  border: 0.1rem solid rgb(25, 118, 210);
-}
-.bootstrap:hover {
-  background: rgba(25, 118, 210, 0.25);
-}
+  ::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+  }
 
-.bulma {
-  border: 0.1rem solid rgb(0, 209, 178);
-}
-.bulma:hover {
-  background: rgb(0, 209, 178, 0.25);
-}
+  :focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: -1px;
+  }
 
-.next {
-  border: 2px solid rgb(0, 112, 243);
-}
-.next:hover {
-  background: rgba(0, 112, 243, 0.25);
-}
+  /* Settings: editor zoom */
+  #editor-content {
+    zoom: var(--editor-zoom, 1);
+  }
 
-.tailwind {
-  border: 2px solid rgb(6, 182, 212);
-}
-.tailwind:hover {
-  background: rgba(6, 182, 212, 0.25);
-}
+  /* Settings: reduce motion (and the OS preference) */
+  [data-reduce-motion] *,
+  [data-reduce-motion] *::before,
+  [data-reduce-motion] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 
-.ajax {
-  border: 2px solid rgb(255, 65, 84);
-}
-.ajax:hover {
-  background: rgba(255, 65, 84, 0.25);
-}
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
 
-.css-modules {
-  border: 2px solid rgb(21, 114, 182);
-}
-.css-modules:hover {
-  background: rgba(21, 114, 182, 0.25);
+  /* Settings: solid cursor */
+  [data-cursor-solid] .cursor {
+    animation: none !important;
+  }
+
+  @media print {
+    html,
+    body,
+    #__next {
+      height: auto;
+      overflow: visible !important;
+      background: #fff !important;
+    }
+  }
 }
 
-.streamlit {
-  border: 2px solid rgb(232, 127, 15);
-}
-.streamlit:hover {
-  background: rgba(182, 91, 21, 0.25);
-}
+@layer components {
+  /* VS Code style primary / secondary buttons */
+  .vs-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-button px-3.5 py-1.5 text-[13px] text-button-fg transition-colors hover:bg-button-hover;
+  }
+  .vs-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-input-border bg-transparent px-3.5 py-1.5 text-[13px] text-editor-fg transition-colors hover:bg-list-hover;
+  }
+  .vs-input {
+    @apply w-full rounded-sm border border-input-border bg-input px-2.5 py-1.5 font-mono text-[13px] text-editor-fg placeholder:text-muted focus:border-accent focus:outline-none;
+  }
+  .vs-card {
+    @apply rounded-md border border-widget-border bg-widget transition-shadow hover:shadow-widget;
+  }
+  .vs-link {
+    @apply text-link hover:underline;
+  }
+  /* Section heading like VS Code settings / markdown preview */
+  .vs-h2 {
+    @apply mb-4 mt-10 border-b border-line pb-2 font-display text-2xl font-semibold text-heading first:mt-0;
+  }
+  .vs-chip {
+    @apply rounded-full border border-line px-2.5 py-0.5 text-xs text-editor-fg;
+  }
 
-.angleOne {
-  border: 2px solid rgb(15, 84, 232);
-}
-.angleOne:hover {
-  background: rgba(21, 29, 182, 0.25);
+  /* Blinking text cursor (respects the "Cursor Blinking" setting) */
+  .cursor {
+    @apply inline-block w-[0.55em] animate-blink bg-accent align-middle;
+    height: 1.1em;
+  }
+
+  /* Glow that follows the mouse — set --x/--y with the useSpotlight hook */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(
+      320px circle at var(--x, 50%) var(--y, 50%),
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent 70%
+    );
+  }
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+
+  /* Fade/slide-in when scrolled into view (see components/Reveal.jsx) */
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  [data-reduce-motion] .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .tab-pill {
+    @apply rounded-sm px-3 py-1 text-[13px] text-muted transition-colors hover:text-editor-fg;
+  }
+  .tab-pill[aria-selected='true'],
+  .tab-pill[aria-pressed='true'] {
+    @apply bg-list-active text-list-active-fg;
+  }
 }
