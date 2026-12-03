@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { useRouter } from 'next/router';
-import { VscSymbolColor, VscTerminal, VscLayoutSidebarLeft, VscCloudDownload, VscGithubAlt, VscMail, VscGoToFile, VscCheck } from 'react-icons/vsc';
+import { VscSymbolColor, VscTerminal, VscLayoutSidebarLeft, VscCloudDownload, VscGithubAlt, VscMail, VscGoToFile, VscCheck, VscBook, VscRss } from 'react-icons/vsc';
 import { useUI } from './UIContext';
 import { allFiles, profile } from '../data';
 import { themes, getTheme, setTheme } from '../data/themes';
@@ -67,6 +67,10 @@ const CommandPalette = () => {
         { label: 'View: Toggle Primary Side Bar', shortcut: 'Ctrl+B', icon: <VscLayoutSidebarLeft />, run: toggleExplorer },
         { label: 'Go to File…', shortcut: 'Ctrl+P', icon: <VscGoToFile />, keep: true, run: () => openPalette('files') },
         { label: 'Resume: Download PDF', icon: <VscCloudDownload />, run: () => window.open(profile.resume.download, '_blank', 'noopener') },
+        { label: 'Articles: Latest Posts', icon: <VscBook />, run: () => router.push('/articles') },
+        ...(profile.blogFeed
+          ? [{ label: 'Blog: Open Website', icon: <VscRss />, run: () => window.open(new URL(profile.blogFeed).origin, '_blank', 'noopener') }]
+          : []),
         { label: 'GitHub: Open Profile', icon: <VscGithubAlt />, run: () => window.open(`https://github.com/${profile.github}`, '_blank', 'noopener') },
         { label: 'Contact: Send a Message', icon: <VscMail />, run: () => router.push('/contact') },
       ];

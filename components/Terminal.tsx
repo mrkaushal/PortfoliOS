@@ -12,6 +12,7 @@ import {
   period,
 } from '../data';
 import { themes, setTheme, getTheme } from '../data/themes';
+import type { FeedItem } from '../types/content';
 
 import { VscAdd, VscTrash, VscChevronUp, VscChevronDown, VscClose, VscTerminal } from 'react-icons/vsc';
 import { useUI } from './UIContext';
@@ -64,6 +65,7 @@ const COMMANDS = {
   experience: 'Work experience',
   education: 'Education history',
   projects: 'Things I have built',
+  articles: 'Latest posts & blog articles, e.g. `articles 3` (alias: blog, posts)',
   contact: 'Ways to reach me (alias: socials)',
   resume: 'Open / download my resume',
   github: 'Open my GitHub profile',
@@ -80,7 +82,14 @@ const COMMANDS = {
   exit: 'Close the terminal',
 };
 
-const ALIASES: Record<string, string> = { cd: 'open', socials: 'contact', cls: 'clear', '?': 'help' };
+const ALIASES: Record<string, string> = {
+  cd: 'open',
+  socials: 'contact',
+  cls: 'clear',
+  '?': 'help',
+  blog: 'articles',
+  posts: 'articles',
+};
 
 const banner = () => (
   <div>
@@ -128,6 +137,41 @@ const ProfileJson = () => {
         </div>
       ))}
       <div>{'}'}</div>
+    </div>
+  );
+};
+
+// `articles` — loads the newest posts and blog articles from /api/articles.
+const Articles = ({ limit }: { limit: number }) => {
+  const [items, setItems] = useState<FeedItem[] | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    fetch(`/api/articles?limit=${limit}`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((data: FeedItem[]) => alive && setItems(data))
+      .catch(() => alive && setFailed(true));
+    return () => {
+      alive = false;
+    };
+  }, [limit]);
+
+  if (failed) return <div className={styles.error}>articles: couldn&apos;t load the feed. Try again later.</div>;
+  if (!items) return <div className={styles.muted}>Fetching latest articles…</div>;
+  if (items.length === 0) return <div className={styles.muted}>No articles yet.</div>;
+  return (
+    <div>
+      {items.map((a) => (
+        <div key={a.id} className={styles.block}>
+          <span className={styles.muted}>{a.displayDate} · {a.source === 'blog' ? 'blog' : 'linkedin'}</span>{' '}
+          <ExtLink href={a.url}>{a.title}</ExtLink>
+          {a.readingMinutes ? <span className={styles.muted}> ({a.readingMinutes} min)</span> : null}
+        </div>
+      ))}
+      <div className={styles.muted}>
+        All posts: <span className={styles.cmd}>open articles</span>
+      </div>
     </div>
   );
 };
@@ -347,6 +391,16 @@ const Terminal = () => {
           </div>
         );
         break;
+
+      case 'articles': {
+        const n = Number(arg);
+        if (arg && !(Number.isInteger(n) && n >= 1 && n <= 10)) {
+          out = <div className={styles.error}>articles: give a number from 1 to 10, e.g. `articles 3`.</div>;
+        } else {
+          out = <Articles limit={n || 5} />;
+        }
+        break;
+      }
 
       case 'contact':
         out = (

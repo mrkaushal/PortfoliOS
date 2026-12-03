@@ -9,7 +9,7 @@
 [data-theme='dark-modern'] {
   color-scheme: dark;
   --font-ui: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
-  --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+  --font-mono: var(--ff-jetbrains, 'JetBrains Mono'), Consolas, 'Courier New', monospace;
   --font-display: var(--font-ui);
   --titlebar-bg: #181818; --titlebar-fg: #cccccc;
   --activity-bg: #181818; --activity-fg: #d7d7d7; --activity-inactive: #868686;
@@ -211,8 +211,8 @@
 /* ---------- Kaushal Light (matches kaushalpatel.com) ---------- */
 [data-theme='kaushal-light'] {
   color-scheme: light;
-  --font-ui: 'Jost', 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: var(--ff-jost, 'Jost'), 'Segoe UI', system-ui, sans-serif;
+  --font-display: var(--ff-cormorant, 'Cormorant Garamond'), Georgia, serif;
   --titlebar-bg: #ebe5d9; --titlebar-fg: #141a2e;
   --activity-bg: #141a2e; --activity-fg: #f7f4ee; --activity-inactive: #8b909b;
   --activity-indicator: #c9a774; --activity-badge: #a2804f;
@@ -238,8 +238,8 @@
 /* ---------- Kaushal Dark (kaushalpatel.com dark mode) ---------- */
 [data-theme='kaushal-dark'] {
   color-scheme: dark;
-  --font-ui: 'Jost', 'Segoe UI', system-ui, sans-serif;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: var(--ff-jost, 'Jost'), 'Segoe UI', system-ui, sans-serif;
+  --font-display: var(--ff-cormorant, 'Cormorant Garamond'), Georgia, serif;
   --titlebar-bg: #0a0e1b; --titlebar-fg: #e9e4d8;
   --activity-bg: #0a0e1b; --activity-fg: #e9e4d8; --activity-inactive: #6b7083;
   --activity-indicator: #c9a774; --activity-badge: #c9a774;

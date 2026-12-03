@@ -2,63 +2,42 @@ import { useMemo, useState } from 'react';
 import type { GetStaticProps, InferGetStaticPropsType } from 'next';
 import { VscSearch, VscListFlat, VscExtensions, VscClose, VscArrowRight } from 'react-icons/vsc';
 import { FaLinkedinIn } from 'react-icons/fa';
-import ArticleCard, { SOURCE_META } from '../components/ArticleCard';
+import ArticleCard from '../components/ArticleCard';
 import { Segmented, spotlight } from '../components/ui';
-import { profile, socials } from '../data';
-import linkedinPosts from '../data/linkedin';
-import { fetchDevto, linkedinToFeed, sortByDate } from '../lib/feed';
-import type { FeedItem, FeedSource } from '../types/content';
+import { profile, site, socials } from '../data';
+import { getLatestFeed } from '../lib/feed';
+import type { FeedItem, PageSeo } from '../types/content';
 
-const DEV_TO = `https://dev.to/${profile.devto}`;
 const LINKEDIN = socials.find((s) => s.social === 'linkedin');
+const BLOG = profile.blogFeed ? new URL(profile.blogFeed).origin : null;
 
-type SourceFilter = 'all' | FeedSource;
+/** How many of the newest posts and articles to show. */
+const MAX_POSTS = 10;
 
 const ArticlesPage = ({ items }: InferGetStaticPropsType<typeof getStaticProps>) => {
-  const [source, setSource] = useState<SourceFilter>('all');
   const [query, setQuery] = useState('');
   const [tag, setTag] = useState<string | null>(null);
-  const [sort, setSort] = useState<'latest' | 'popular'>('latest');
   const [layout, setLayout] = useState<'grid' | 'list'>('grid');
-
-  const counts = useMemo(
-    () => ({
-      all: items.length,
-      linkedin: items.filter((i) => i.source === 'linkedin').length,
-      devto: items.filter((i) => i.source === 'devto').length,
-    }),
-    [items]
-  );
-
-  const bySource = useMemo(() => (source === 'all' ? items : items.filter((i) => i.source === source)), [items, source]);
 
   const tags = useMemo(() => {
     const tally: Record<string, number> = {};
-    bySource.forEach((i) => i.tags.forEach((t) => (tally[t] = (tally[t] || 0) + 1)));
+    items.forEach((i) => i.tags.forEach((t) => (tally[t] = (tally[t] || 0) + 1)));
     return Object.entries(tally).sort((a, b) => b[1] - a[1]).slice(0, 12);
-  }, [bySource]);
+  }, [items]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = bySource.filter(
+    return items.filter(
       (i) =>
         (!tag || i.tags.includes(tag)) &&
         (!q || `${i.title} ${i.description} ${i.tags.join(' ')}`.toLowerCase().includes(q))
-    );
-    return sort === 'popular'
-      ? [...list].sort((a, b) => (b.reactions ?? -1) - (a.reactions ?? -1))
-      : list; // already newest first
-  }, [bySource, query, tag, sort]);
+    ); // already newest first
+  }, [items, query, tag]);
 
   const filtering = Boolean(query || tag);
   const [featured, ...rest] = filtered;
-  const showFeatured = !filtering && sort === 'latest' && layout === 'grid' && featured;
+  const showFeatured = !filtering && layout === 'grid' && featured;
   const list = showFeatured ? rest : filtered;
-
-  const sourceOptions = (['all', 'linkedin', 'devto'] as SourceFilter[]).map((s) => ({
-    value: s,
-    label: `${s === 'all' ? 'All' : SOURCE_META[s].label} ${counts[s]}`,
-  }));
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-10 md:px-12">
@@ -71,10 +50,12 @@ const ArticlesPage = ({ items }: InferGetStaticPropsType<typeof getStaticProps>)
             &quot;linkedin&quot;
           </a>
         )}
-        <span className="text-syn-punct">, </span>
-        <a href={DEV_TO} target="_blank" rel="noopener noreferrer" className="text-syn-string hover:underline">
-          &quot;dev.to&quot;
-        </a>
+        {LINKEDIN && BLOG && <span className="text-syn-punct">, </span>}
+        {BLOG && (
+          <a href={BLOG} target="_blank" rel="noopener noreferrer" className="text-syn-string hover:underline">
+            &quot;blog&quot;
+          </a>
+        )}
         <span className="text-syn-punct">], </span>
         <span className="text-syn-prop">&quot;count&quot;</span>
         <span className="text-syn-punct">: </span>
@@ -83,20 +64,12 @@ const ArticlesPage = ({ items }: InferGetStaticPropsType<typeof getStaticProps>)
       </p>
       <h1 className="mt-2 font-display text-4xl font-semibold text-heading md:text-5xl">Posts &amp; articles</h1>
       <p className="mt-2 max-w-2xl text-muted">
-        Updates from LinkedIn and tutorials from dev.to — notes from building things with AI, Python, Django and the web.
+        My latest LinkedIn posts and blog articles — notes on AI, business, marketing and building for the web.
       </p>
 
       {/* Controls */}
+      {items.length > 0 && (
       <div className="mt-8 flex flex-wrap items-center gap-3">
-        <Segmented
-          label="Source"
-          value={source}
-          onChange={(v) => {
-            setSource(v);
-            setTag(null);
-          }}
-          options={sourceOptions}
-        />
         <div className="relative min-w-[200px] flex-1">
           <VscSearch className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true" />
           <input
@@ -108,13 +81,6 @@ const ArticlesPage = ({ items }: InferGetStaticPropsType<typeof getStaticProps>)
             className="vs-input pl-8 font-ui"
           />
         </div>
-        <label className="flex items-center gap-2 text-[13px] text-muted">
-          Sort
-          <select value={sort} onChange={(e) => setSort(e.target.value as 'latest' | 'popular')} className="vs-input w-auto py-1 font-ui">
-            <option value="latest">Latest</option>
-            <option value="popular">Most reactions</option>
-          </select>
-        </label>
         <Segmented
           label="Layout"
           value={layout}
@@ -125,6 +91,7 @@ const ArticlesPage = ({ items }: InferGetStaticPropsType<typeof getStaticProps>)
           ]}
         />
       </div>
+      )}
 
       {tags.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-1.5" aria-label="Filter by tag">
@@ -154,11 +121,13 @@ const ArticlesPage = ({ items }: InferGetStaticPropsType<typeof getStaticProps>)
         </div>
       )}
 
+      {items.length > 0 && (
       <p className="mt-4 text-xs text-muted" aria-live="polite">
         {filtered.length} {filtered.length === 1 ? 'item' : 'items'}
         {tag && <> tagged <span className="font-mono text-syn-keyword">#{tag}</span></>}
         {query && <> matching “{query}”</>}
       </p>
+      )}
 
       {showFeatured && (
         <div className="mt-4">
@@ -174,21 +143,12 @@ const ArticlesPage = ({ items }: InferGetStaticPropsType<typeof getStaticProps>)
         </div>
       )}
 
-      {filtered.length === 0 && source !== 'linkedin' && (
-        <p className="mt-10 text-center text-muted">
-          {items.length === 0 ? (
-            <>
-              Couldn&apos;t load posts right now. Read them on{' '}
-              <a href={DEV_TO} target="_blank" rel="noopener noreferrer" className="vs-link">dev.to/{profile.devto}</a>.
-            </>
-          ) : (
-            'Nothing matches. Try another search or tag.'
-          )}
-        </p>
+      {items.length > 0 && filtered.length === 0 && (
+        <p className="mt-10 text-center text-muted">Nothing matches. Try another search or tag.</p>
       )}
 
-      {/* LinkedIn call-to-action — always useful, and the main content when no posts are listed yet */}
-      {LINKEDIN && (counts.linkedin === 0 || source === 'linkedin') && (
+      {/* LinkedIn call-to-action — links to the full feed, and is the main content when no posts are listed yet */}
+      {LINKEDIN && (
         <a
           href={LINKEDIN.href}
           target="_blank"
@@ -201,7 +161,7 @@ const ArticlesPage = ({ items }: InferGetStaticPropsType<typeof getStaticProps>)
           </span>
           <span className="min-w-0 flex-1">
             <span className="block font-display text-2xl font-semibold text-heading">
-              {counts.linkedin === 0 ? 'More on LinkedIn' : 'See all my LinkedIn posts'}
+              {items.length === 0 ? 'Read my posts on LinkedIn' : 'See all my LinkedIn posts'}
             </span>
             <span className="block text-sm text-muted">
               Building updates, launches and lessons learned — follow along at linkedin.com/in/{LINKEDIN.link}.
@@ -216,12 +176,35 @@ const ArticlesPage = ({ items }: InferGetStaticPropsType<typeof getStaticProps>)
   );
 };
 
-export const getStaticProps: GetStaticProps<{ items: FeedItem[] }> = async () => {
-  const devto = await fetchDevto(profile.devto);
-  const items = sortByDate([...linkedinToFeed(linkedinPosts), ...devto]);
+export const getStaticProps: GetStaticProps<{ items: FeedItem[]; seo: PageSeo }> = async () => {
+  const items = await getLatestFeed(MAX_POSTS);
+  // Tells search engines this page is a list of articles, and what they are.
+  const seo: PageSeo = {
+    pageType: 'CollectionPage',
+    jsonLd: [
+      {
+        '@type': 'ItemList',
+        itemListOrder: 'https://schema.org/ItemListOrderDescending',
+        numberOfItems: items.length,
+        itemListElement: items.map((item, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          item: {
+            '@type': item.source === 'blog' ? 'BlogPosting' : 'SocialMediaPosting',
+            headline: item.title,
+            url: item.url,
+            datePublished: item.date,
+            ...(item.description ? { description: item.description } : {}),
+            ...(item.image ? { image: item.image } : {}),
+            author: { '@id': `${site.url}/#person`, name: profile.name },
+          },
+        })),
+      },
+    ],
+  };
   return {
-    props: { items },
-    revalidate: 600,
+    props: { items, seo },
+    revalidate: 600, // re-read the blog feed at most every 10 minutes
   };
 };
 

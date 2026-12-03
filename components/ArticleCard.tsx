@@ -1,12 +1,14 @@
 import Image from 'next/image';
+import { useState } from 'react';
 import { VscEye, VscHeart, VscComment, VscCalendar, VscBook } from 'react-icons/vsc';
-import { FaLinkedinIn, FaDev } from 'react-icons/fa';
+import { FaLinkedinIn, FaRss } from 'react-icons/fa';
 import { spotlight } from './ui';
+import { canOptimizeImage } from '../lib/images';
 import type { FeedItem, FeedSource } from '../types/content';
 
-export const SOURCE_META: Record<FeedSource, { label: string; cta: string; className: string; Icon: typeof FaDev }> = {
+export const SOURCE_META: Record<FeedSource, { label: string; cta: string; className: string; Icon: typeof FaLinkedinIn }> = {
   linkedin: { label: 'LinkedIn', cta: 'View on LinkedIn', className: 'bg-[#0a66c2] text-white', Icon: FaLinkedinIn },
-  devto: { label: 'DEV', cta: 'Read on dev.to', className: 'bg-black text-white', Icon: FaDev },
+  blog: { label: 'Blog', cta: 'Read on kaushalpatel.com', className: 'bg-[#f26522] text-white', Icon: FaRss },
 };
 
 export const SourceBadge = ({ source }: { source: FeedSource }) => {
@@ -56,11 +58,22 @@ const Tags = ({ tags }: { tags: string[] }) =>
   );
 
 // Cover image, or a branded placeholder for posts without one (common on LinkedIn).
-const Cover = ({ item, className }: { item: FeedItem; className: string }) => (
+const Cover = ({ item, className, preload = false }: { item: FeedItem; className: string; preload?: boolean }) => {
+  // If the optimiser can't fetch an image (e.g. the host is unreachable from the server), show the original.
+  const [optimizeFailed, setOptimizeFailed] = useState(false);
+  return (
   <div className={`relative overflow-hidden bg-list-hover ${className}`}>
     {item.image ? (
-      // Covers come from several hosts, so skip next/image's domain allow-list.
-      <Image src={item.image} alt="" fill sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw" unoptimized className="object-cover transition-transform duration-500 group-hover:scale-105" />
+      // Resized and converted to AVIF/WebP when the host allows it (lib/images.ts); shown as-is otherwise.
+      <Image
+        src={item.image}
+        alt=""
+        fill
+        sizes={preload ? '(min-width: 768px) 560px, 100vw' : '(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw'}
+        unoptimized={optimizeFailed || !canOptimizeImage(item.image)}
+        onError={() => setOptimizeFailed(true)}
+        preload={preload}
+        className="object-cover transition-transform duration-500 group-hover:scale-105" />
     ) : (
       <div className={`flex h-full flex-col justify-between p-4 ${SOURCE_META[item.source].className}`}>
         {(() => {
@@ -71,7 +84,8 @@ const Cover = ({ item, className }: { item: FeedItem; className: string }) => (
       </div>
     )}
   </div>
-);
+  );
+};
 
 /** variant: 'grid' | 'list' | 'featured' */
 const ArticleCard = ({ item, variant = 'grid' }: { item: FeedItem; variant?: 'grid' | 'list' | 'featured' }) => {
@@ -100,7 +114,7 @@ const ArticleCard = ({ item, variant = 'grid' }: { item: FeedItem; variant?: 'gr
   if (variant === 'featured') {
     return (
       <a {...common} className="vs-card spotlight group grid overflow-hidden hover:border-accent md:grid-cols-2">
-        <Cover item={item} className="aspect-[2/1] md:aspect-auto md:min-h-[260px]" />
+        <Cover item={item} className="aspect-[2/1] md:aspect-auto md:min-h-[260px]" preload />
         <div className="flex flex-col justify-center gap-3 p-6">
           <div className="flex items-center gap-2">
             <span className="w-fit rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-accent-fg">Latest</span>
@@ -116,7 +130,7 @@ const ArticleCard = ({ item, variant = 'grid' }: { item: FeedItem; variant?: 'gr
   }
 
   return (
-    <a {...common} className="vs-card spotlight group flex flex-col overflow-hidden hover:border-accent">
+    <a {...common} className="vs-card spotlight group flex h-full flex-col overflow-hidden hover:border-accent">
       <div className="relative">
         <Cover item={item} className="aspect-[2/1] border-b border-line" />
         <span className="absolute left-3 top-3"><SourceBadge source={item.source} /></span>

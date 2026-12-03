@@ -2,8 +2,8 @@
  * LINKEDIN POSTS
  * --------------
  * LinkedIn doesn't let websites fetch personal posts automatically, so list the
- * posts you want to show here. They appear on the Articles page next to your
- * dev.to articles, newest first.
+ * posts you want to show here. They're mixed with your blog's RSS articles
+ * (profile.blogFeed) and the Articles page shows the 10 newest.
  *
  * To add a post:
  *   1. On LinkedIn, open the post → "…" menu → "Copy link to post".

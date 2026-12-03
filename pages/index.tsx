@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
+import type { GetStaticProps, InferGetStaticPropsType } from 'next';
 import {
   VscCode,
   VscMail,
@@ -17,6 +18,9 @@ import { useUI } from '../components/UIContext';
 import { useReducedMotion } from '../components/SettingsContext';
 import { Reveal, CountUp, StatusDot, useTypewriter, spotlight, SocialIcon, socialLabel } from '../components/ui';
 import { ProjectImage } from '../components/ProjectCard';
+import ArticleCard from '../components/ArticleCard';
+import { getLatestFeed } from '../lib/feed';
+import type { FeedItem } from '../types/content';
 import { profile, skills, projects, socials, stats } from '../data';
 
 /* ---- The animated "kaushal.js" editor window ---- */
@@ -89,13 +93,13 @@ const CodeWindow = ({ onRun }: { onRun: () => void }) => {
 const explore = [
   { Icon: VscAccount, title: 'About me', desc: 'Experience, education and the skills I work with.', href: '/about' },
   { Icon: VscCode, title: 'Projects', desc: "Stuff I've built so far — or am building right now.", href: '/projects' },
-  { Icon: VscBook, title: 'Posts & articles', desc: 'Updates from LinkedIn and tutorials on dev.to.', href: '/articles' },
+  { Icon: VscBook, title: 'Posts & articles', desc: 'Latest LinkedIn posts and blog articles.', href: '/articles' },
   { Icon: VscGithubAlt, title: 'GitHub', desc: 'Latest repositories and contribution graph.', href: '/github' },
   { Icon: VscCloudDownload, title: 'Resume', desc: 'View it online, print it, or grab the PDF.', href: '/resume' },
   { Icon: VscSymbolColor, title: 'Make it yours', desc: 'Pick a colour theme, font and more.', href: '/settings' },
 ];
 
-export default function HomePage() {
+export default function HomePage({ articles }: InferGetStaticPropsType<typeof getStaticProps>) {
   const { runInTerminal } = useUI();
   const role = useTypewriter(profile.roles);
   const featured = [...projects].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))).slice(0, 3);
@@ -208,6 +212,25 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Latest articles */}
+      {articles.length > 0 && (
+        <section className="mt-16">
+          <div className="mb-5 flex items-end justify-between gap-4">
+            <h2 className="font-display text-3xl font-semibold text-heading">Latest articles</h2>
+            <Link href="/articles" className="vs-link flex items-center gap-1 text-sm">
+              All posts <VscArrowRight />
+            </Link>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            {articles.map((a, i) => (
+              <Reveal key={a.id} delay={i * 100} className="h-full">
+                <ArticleCard item={a} />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Explore */}
       <section className="mt-16">
         <h2 className="mb-5 font-display text-3xl font-semibold text-heading">Explore</h2>
@@ -237,6 +260,7 @@ export default function HomePage() {
   );
 }
 
-export async function getStaticProps() {
-  return { props: {} };
-}
+export const getStaticProps: GetStaticProps<{ articles: FeedItem[] }> = async () => ({
+  props: { articles: await getLatestFeed(3) },
+  revalidate: 600, // pick up new blog articles at most every 10 minutes
+});

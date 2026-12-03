@@ -2,7 +2,8 @@
 
 A portfolio that works like an operating system: a VS Code–inspired developer portfolio built with **Next.js**, **TypeScript** and **Tailwind CSS**.
 It has a working terminal, a command palette (`Ctrl+Shift+P`), closable tabs, 10 colour themes
-(including **Kaushal Light** to match kaushalpatel.com), and a settings page that changes the site.
+(including **Kaushal Light** to match kaushalpatel.com), a settings page that changes the site, and an
+Articles feed that pulls your latest blog articles from RSS alongside your LinkedIn posts.
 
 ## Getting started
 
@@ -25,13 +26,13 @@ autocomplete fields and flag mistakes.
 
 | File | What it controls |
 | --- | --- |
-| `data/profile.ts` | Name, rotating roles, tagline, summary, location, time zone, email, availability status, GitHub/dev.to usernames, resume links |
+| `data/profile.ts` | Name, rotating roles, tagline, summary, location, time zone, email, availability status, GitHub username, blog RSS feed (`blogFeed`), resume links |
 | `data/experience.ts` | Work history (`end: null` = present) |
 | `data/education.ts` | Education history |
 | `data/skills.ts` | Skill groups — add/rename groups freely |
 | `data/projects.ts` | Projects (`featured: true` shows on the home page first) and tag colours |
 | `data/socials.ts` | Social/contact links |
-| `data/linkedin.ts` | LinkedIn posts shown on the Articles page next to dev.to articles (paste link, date, text — see the file for steps) |
+| `data/linkedin.ts` | LinkedIn posts shown on the Articles page next to your blog articles (paste link, date, text — see the file for steps) |
 | `data/site.ts` | **SEO:** site URL, titles, description, keywords, share image, Twitter handle |
 | `data/navigation.ts` | Pages shown as "files" + each page's SEO description |
 | `data/themes.ts` | Colour theme catalogue (palettes are in `styles/themes.css`) |
@@ -58,7 +59,6 @@ environment variable — canonical URLs, the sitemap and share cards all use it.
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Public URL of the site (overrides `data/site.ts`) |
 | `NOTION_API_TOKEN`, `NOTION_DATABASE_ID` | Contact form → saves messages to a Notion database |
-| `DEV_TO_API_KEY` | Optional; adds view counts to articles |
 | `GITHUB_TOKEN` | Optional; raises the GitHub API rate limit for the `/github` page (a token with no scopes is enough) |
 
 ## Project structure
@@ -71,3 +71,22 @@ styles/       Tailwind entry + theme colour variables
 types/        TypeScript types for the content
 lib/          GitHub and articles data fetching, date helpers
 ```
+
+## Articles feed
+
+The Articles page, the home page's **Latest articles** section and the terminal's `articles`
+command all show the same feed: your blog's RSS articles plus the LinkedIn posts in
+`data/linkedin.ts`, newest first.
+
+- **Blog articles** are read from the RSS feed in `data/profile.ts` → `blogFeed` when a page is
+  built, and refreshed at most every 10 minutes. Set `blogFeed: ''` to hide them.
+- **LinkedIn posts** have to be added by hand, because LinkedIn doesn't let websites read
+  personal posts. See `data/linkedin.ts` for the steps.
+- The Articles page shows the 10 newest items (`MAX_POSTS` in `pages/articles.tsx`); the home
+  page shows 3. `GET /api/articles?limit=5` returns the same feed as JSON.
+
+## Terminal commands
+
+Open the terminal with `` Ctrl+` `` and type `help`. Highlights: `about`, `skills`, `projects`,
+`articles` (alias `blog`, `posts`; e.g. `articles 3`), `contact`, `resume`, `open <file>`,
+`theme <name>`, `neofetch` and `node kaushal.js`. Tab autocompletes; ↑/↓ walks the history.

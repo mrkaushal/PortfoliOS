@@ -10,7 +10,6 @@ Allow: /
 Disallow: /api/
 
 Sitemap: ${site.url}/sitemap.xml
-Host: ${site.url}
 `);
   res.end();
   return { props: {} };

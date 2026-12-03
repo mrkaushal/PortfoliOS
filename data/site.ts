@@ -16,7 +16,8 @@ const site: SiteConfig = {
   titleTemplate: '%s · Kaushal Patel',
   defaultTitle: 'Kaushal Patel — Data Enthusiast & Full-Stack Developer',
   description:
-    'Portfolio of Kaushal Patel, a data enthusiast and full-stack developer working with Python, Django, Next.js and data analysis. Explore projects, experience, articles and resume in PortfoliOS, a VS Code-inspired portfolio.',
+    // Keep it under ~160 characters so search results show it in full.
+    'Portfolio of Kaushal Patel, a data enthusiast and full-stack developer working with Python, Django and Next.js. Projects, experience, articles and resume.',
   keywords: [
     'Kaushal Patel',
     'Kaushal Patel portfolio',

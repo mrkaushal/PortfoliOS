@@ -100,10 +100,10 @@ export const projects: Project[] = [
     name: 'PortfoliOS',
     image: '/projects/portfolios.jpg',
     description:
-      'This site: a portfolio that works like an OS — VS Code-inspired, with a terminal, command palette, themes and live GitHub and dev.to data.',
+      'This site: a portfolio that works like an OS — VS Code-inspired, with a terminal, command palette, themes and live GitHub data and a blog + LinkedIn feed.',
     category: 'Website',
     year: 2026,
-    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'GitHub API', 'dev.to API', 'Vercel'],
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'GitHub API', 'Vercel'],
     source_code: 'https://github.com/mrkaushal/Portfolio',
     demo: 'https://web.kaushalpatel.com/',
     case_study: `${CASE_STUDY}/vs-code-themed-developer-portfolio/`,

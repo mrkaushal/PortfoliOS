@@ -32,6 +32,8 @@ export interface Profile {
   status: string;
   github: string;
   devto: string;
+  /** RSS feed URL of your blog, shown on the Articles page. Empty string hides it. */
+  blogFeed: string;
   avatar: string;
   resume: {
     view: string;
@@ -151,9 +153,9 @@ export interface LinkedInPost {
   tags?: string[];
 }
 
-export type FeedSource = 'linkedin' | 'devto';
+export type FeedSource = 'linkedin' | 'blog';
 
-/** One item on the Articles page — a LinkedIn post or a dev.to article. */
+/** One item on the Articles page — a LinkedIn post or a blog article. */
 export interface FeedItem {
   id: string;
   source: FeedSource;
@@ -212,4 +214,8 @@ export interface PageSeo {
   description?: string;
   image?: string;
   noindex?: boolean;
+  /** schema.org type of the page itself, e.g. 'CollectionPage'. Default: 'WebPage'. */
+  pageType?: string;
+  /** Extra schema.org nodes for this page (added to the JSON-LD graph). */
+  jsonLd?: Record<string, unknown>[];
 }

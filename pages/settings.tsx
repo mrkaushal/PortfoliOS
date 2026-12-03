@@ -265,7 +265,8 @@ const SettingsPage = () => {
 };
 
 export async function getStaticProps() {
-  return { props: {} };
+  // A tool for visitors, not content: keep it out of search results.
+  return { props: { seo: { noindex: true } } };
 }
 
 export default SettingsPage;

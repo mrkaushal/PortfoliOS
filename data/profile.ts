@@ -21,6 +21,8 @@ const base: Omit<Profile, 'role'> = {
   // Usernames used to fetch live data
   github: 'mrkaushal',
   devto: 'mrkaushal',
+  // RSS feed of your blog; its newest articles appear on the Articles page. Set to '' to hide them.
+  blogFeed: 'https://kaushalpatel.com/feed/',
   avatar: 'https://avatars.githubusercontent.com/mrkaushal',
   resume: {
     // Google Drive "preview" link (shown in the PDF viewer)

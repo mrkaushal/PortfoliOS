@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useRouter } from 'next/router';
+import dynamic from 'next/dynamic';
 import Titlebar from './Titlebar';
 import ActivityBar from './Sidebar';
 import Explorer from './Explorer';
 import Statusbar from './Bottombar';
 import Tabsbar from './Tabsbar';
 import Breadcrumbs from './Breadcrumbs';
-import Terminal from './Terminal';
-import CommandPalette from './CommandPalette';
+// The terminal and command palette load on first use, keeping their code off the initial page load.
+const Terminal = dynamic(() => import('./Terminal'), { ssr: false });
+const CommandPalette = dynamic(() => import('./CommandPalette'), { ssr: false });
 import PageLoader from './PageLoader';
 import UIContext from './UIContext';
 import type { PaletteMode, PendingCommand, UIState } from './UIContext';
@@ -27,6 +29,15 @@ const Layout = ({ children }: { children: ReactNode }) => {
   );
 
   const [pendingCommand, setPendingCommand] = useState<PendingCommand | null>(null);
+  // Once opened, keep them mounted so the terminal keeps its history.
+  const [terminalUsed, setTerminalUsed] = useState(false);
+  const [paletteUsed, setPaletteUsed] = useState(false);
+  useEffect(() => {
+    if (terminalOpen) setTerminalUsed(true);
+  }, [terminalOpen]);
+  useEffect(() => {
+    if (palette) setPaletteUsed(true);
+  }, [palette]);
   const { settings, ready } = useSettings();
 
   const toggleTerminal = useCallback(() => setTerminalOpen((o) => !o), []);
@@ -176,7 +187,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
               </main>
             </div>
             <div className="contents print:hidden">
-              <Terminal />
+              {(terminalOpen || terminalUsed) && <Terminal />}
             </div>
           </div>
         </div>
@@ -185,7 +196,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
             <Statusbar />
           </div>
         )}
-        <CommandPalette />
+        {(palette || paletteUsed) && <CommandPalette />}
       </div>
     </UIContext.Provider>
   );

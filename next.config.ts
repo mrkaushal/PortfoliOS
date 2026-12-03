@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { OPTIMIZED_IMAGE_HOSTS } from './lib/images';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -7,10 +8,12 @@ const nextConfig: NextConfig = {
   // Don't generate AGENTS.md (notes for AI coding tools) on every `next dev`.
   agentRules: false,
   images: {
-    // Remote hosts allowed for next/image. Project screenshots live in /public,
-    // and dev.to covers are loaded unoptimised, so only GitHub avatars are needed.
-    // Add a host here if you point an image at another site.
-    remotePatterns: [{ protocol: 'https', hostname: 'avatars.githubusercontent.com' }],
+    // Serve modern formats: AVIF where supported, then WebP.
+    formats: ['image/avif', 'image/webp'],
+    // Remote hosts next/image may optimise (GitHub avatars, blog covers) — edit the list in lib/images.ts.
+    remotePatterns: OPTIMIZED_IMAGE_HOSTS.map((hostname) => ({ protocol: 'https' as const, hostname })),
+    // Optimised images are cached for a month.
+    minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   async headers() {
     return [

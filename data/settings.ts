@@ -6,9 +6,9 @@
  */
 import type { SettingDefinition, Settings } from '../types/content';
 export const MONO_FONTS: Record<string, string> = {
-  'JetBrains Mono': "'JetBrains Mono', Consolas, monospace",
-  'Fira Code': "'Fira Code', Consolas, monospace",
-  'Source Code Pro': "'Source Code Pro', Consolas, monospace",
+  'JetBrains Mono': "var(--ff-jetbrains, 'JetBrains Mono'), Consolas, monospace",
+  'Fira Code': "var(--ff-fira, 'Fira Code'), Consolas, monospace",
+  'Source Code Pro': "var(--ff-source-code, 'Source Code Pro'), Consolas, monospace",
   Consolas: "Consolas, 'Courier New', monospace",
 };
 
@@ -97,9 +97,9 @@ export const loadSettings = (): Settings => {
 export function applySettings(s: Settings): void {
   const root = document.documentElement;
   const fonts: Record<string, string> = {
-    'JetBrains Mono': "'JetBrains Mono', Consolas, monospace",
-    'Fira Code': "'Fira Code', Consolas, monospace",
-    'Source Code Pro': "'Source Code Pro', Consolas, monospace",
+    'JetBrains Mono': "var(--ff-jetbrains, 'JetBrains Mono'), Consolas, monospace",
+    'Fira Code': "var(--ff-fira, 'Fira Code'), Consolas, monospace",
+    'Source Code Pro': "var(--ff-source-code, 'Source Code Pro'), Consolas, monospace",
     Consolas: "Consolas, 'Courier New', monospace",
   };
   root.style.setProperty('--font-mono', fonts[String(s['editor.fontFamily'])] || fonts['JetBrains Mono']);

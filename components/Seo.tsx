@@ -51,7 +51,7 @@ const Seo = ({ seo = {} }: { seo?: PageSeo }) => {
       publisher: { '@id': `${site.url}/#person` },
     },
     {
-      '@type': router.pathname === '/about' ? 'ProfilePage' : 'WebPage',
+      '@type': router.pathname === '/about' ? 'ProfilePage' : seo.pageType || 'WebPage',
       '@id': `${canonical}#webpage`,
       url: canonical,
       name: title,
@@ -61,6 +61,8 @@ const Seo = ({ seo = {} }: { seo?: PageSeo }) => {
       ...(router.pathname === '/about' ? { mainEntity: { '@id': `${site.url}/#person` } } : {}),
     },
   ];
+
+  if (seo.jsonLd) graph.push(...seo.jsonLd);
 
   if (!isHome && file) {
     graph.push({
