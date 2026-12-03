@@ -6,7 +6,8 @@ It has a working terminal, a command palette (`Ctrl+Shift+P`), closable tabs, 10
 
 ## Getting started
 
-Requires **Node.js 18+** and **[pnpm](https://pnpm.io)** (`npm install -g pnpm`).
+Requires **Node.js 26 LTS** (see `.nvmrc`; run `nvm use` if you use nvm) and **[pnpm](https://pnpm.io)** (`npm install -g pnpm`).
+Built with Next.js 16 (Pages Router, Turbopack), React 19, TypeScript and Tailwind CSS 3.
 
 ```bash
 pnpm install      # install dependencies
@@ -15,9 +16,6 @@ pnpm build        # production build (also type-checks)
 pnpm start        # serve the production build
 pnpm typecheck    # TypeScript check only
 ```
-
-> `pnpm dev`/`build`/`start` run through `scripts/next.js`, which lets Next.js 12 run on
-> Node 25+ and avoids a Windows drive-letter casing issue. You don't need to do anything special.
 
 ## Editing your content
 
@@ -33,13 +31,14 @@ autocomplete fields and flag mistakes.
 | `data/skills.ts` | Skill groups — add/rename groups freely |
 | `data/projects.ts` | Projects (`featured: true` shows on the home page first) and tag colours |
 | `data/socials.ts` | Social/contact links |
+| `data/linkedin.ts` | LinkedIn posts shown on the Articles page next to dev.to articles (paste link, date, text — see the file for steps) |
 | `data/site.ts` | **SEO:** site URL, titles, description, keywords, share image, Twitter handle |
 | `data/navigation.ts` | Pages shown as "files" + each page's SEO description |
 | `data/themes.ts` | Colour theme catalogue (palettes are in `styles/themes.css`) |
 | `data/settings.ts` | Options on the Settings page and their defaults |
 
 Images (logos, screenshots) go in [`public/`](public/). Remote image hosts must be listed in
-`next.config.js` → `images.domains`.
+`next.config.ts` → `images.remotePatterns`.
 
 ## SEO
 
@@ -70,5 +69,5 @@ data/         ← your content
 pages/        Next.js pages and API routes
 styles/       Tailwind entry + theme colour variables
 types/        TypeScript types for the content
-scripts/      Next.js launcher (Node compatibility)
+lib/          GitHub and articles data fetching, date helpers
 ```

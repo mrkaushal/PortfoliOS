@@ -8,7 +8,6 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   res.write(`User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /bookmarks
 
 Sitemap: ${site.url}/sitemap.xml
 Host: ${site.url}

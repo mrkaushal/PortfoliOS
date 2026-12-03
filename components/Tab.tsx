@@ -18,21 +18,20 @@ const Tab = ({ icon, filename, path }: { icon: string; filename: string; path: s
       }`}
     >
       {active && <span className="absolute inset-x-0 top-0 h-px bg-accent" />}
-      <Link href={path}>
-        <a
-          className="flex h-full items-center gap-1.5 pl-3 pr-1"
-          aria-current={active ? 'page' : undefined}
-          onMouseDown={(e) => {
-            // Middle-click closes the tab, as in VS Code.
-            if (e.button === 1) {
-              e.preventDefault();
-              closeTab(path);
-            }
-          }}
-        >
-          <Image src={icon} alt="" height={16} width={16} />
-          <span>{filename}</span>
-        </a>
+      <Link
+        href={path}
+        className="flex h-full items-center gap-1.5 pl-3 pr-1"
+        aria-current={active ? 'page' : undefined}
+        onMouseDown={(e) => {
+          // Middle-click closes the tab, as in VS Code.
+          if (e.button === 1) {
+            e.preventDefault();
+            closeTab(path);
+          }
+        }}
+      >
+        <Image src={icon} alt="" height={16} width={16} />
+        <span>{filename}</span>
       </Link>
       <button
         type="button"

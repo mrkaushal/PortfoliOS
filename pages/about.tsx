@@ -196,11 +196,9 @@ const AboutPage = () => {
           </div>
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <Link href="/resume">
-            <a className="vs-btn"><VscCloudDownload /> Resume</a>
+          <Link href="/resume" className="vs-btn"><VscCloudDownload /> Resume
           </Link>
-          <Link href="/contact">
-            <a className="vs-btn-secondary"><VscMail /> Contact</a>
+          <Link href="/contact" className="vs-btn-secondary"><VscMail /> Contact
           </Link>
           <ul className="flex gap-1.5 sm:ml-auto" aria-label="Social links">
             {socials.map((s) => (

@@ -89,7 +89,7 @@ const CodeWindow = ({ onRun }: { onRun: () => void }) => {
 const explore = [
   { Icon: VscAccount, title: 'About me', desc: 'Experience, education and the skills I work with.', href: '/about' },
   { Icon: VscCode, title: 'Projects', desc: "Stuff I've built so far — or am building right now.", href: '/projects' },
-  { Icon: VscBook, title: 'Articles', desc: 'Tutorials and write-ups published on dev.to.', href: '/articles' },
+  { Icon: VscBook, title: 'Posts & articles', desc: 'Updates from LinkedIn and tutorials on dev.to.', href: '/articles' },
   { Icon: VscGithubAlt, title: 'GitHub', desc: 'Latest repositories and contribution graph.', href: '/github' },
   { Icon: VscCloudDownload, title: 'Resume', desc: 'View it online, print it, or grab the PDF.', href: '/resume' },
   { Icon: VscSymbolColor, title: 'Make it yours', desc: 'Pick a colour theme, font and more.', href: '/settings' },
@@ -131,15 +131,13 @@ export default function HomePage() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/projects">
-              <a className="vs-btn">
+            <Link href="/projects" className="vs-btn">
                 <VscCode /> View my work
-              </a>
+              
             </Link>
-            <Link href="/contact">
-              <a className="vs-btn-secondary">
+            <Link href="/contact" className="vs-btn-secondary">
                 <VscMail /> Get in touch
-              </a>
+              
             </Link>
           </div>
 
@@ -189,23 +187,21 @@ export default function HomePage() {
       <section className="mt-16">
         <div className="mb-5 flex items-end justify-between gap-4">
           <h2 className="font-display text-3xl font-semibold text-heading">Featured work</h2>
-          <Link href="/projects">
-            <a className="vs-link flex items-center gap-1 text-sm">
+          <Link href="/projects" className="vs-link flex items-center gap-1 text-sm">
               All projects <VscArrowRight />
-            </a>
+            
           </Link>
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           {featured.map((p, i) => (
             <Reveal key={p.id} delay={i * 100}>
-              <Link href="/projects">
-                <a className="vs-card spotlight group block h-full overflow-hidden hover:border-accent" onMouseMove={spotlight}>
+              <Link href="/projects" className="vs-card spotlight group block h-full overflow-hidden hover:border-accent" onMouseMove={spotlight}>
                   <ProjectImage project={p} />
                   <div className="p-4">
                     <h3 className="font-semibold text-heading group-hover:text-accent">{p.name}</h3>
                     <p className="mt-1 text-sm text-muted">{p.description}</p>
                   </div>
-                </a>
+                
               </Link>
             </Reveal>
           ))}
@@ -218,8 +214,7 @@ export default function HomePage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {explore.map(({ Icon, title, desc, href }, i) => (
             <Reveal key={href} delay={i * 60}>
-              <Link href={href}>
-                <a className="vs-card spotlight group flex h-full items-start gap-3 p-4 hover:border-accent" onMouseMove={spotlight}>
+              <Link href={href} className="vs-card spotlight group flex h-full items-start gap-3 p-4 hover:border-accent" onMouseMove={spotlight}>
                   <Icon size={22} className="mt-0.5 shrink-0 text-accent transition-transform group-hover:scale-110" />
                   <div>
                     <h3 className="flex items-center gap-1 font-semibold text-heading">
@@ -228,7 +223,7 @@ export default function HomePage() {
                     </h3>
                     <p className="mt-0.5 text-sm text-muted">{desc}</p>
                   </div>
-                </a>
+                
               </Link>
             </Reveal>
           ))}

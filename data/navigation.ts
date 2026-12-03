@@ -47,7 +47,7 @@ export const files: FileEntry[] = [
     path: '/articles',
     icon: '/json_icon.svg',
     title: 'Articles',
-    description: 'Articles and tutorials by Kaushal Patel on Django, Python, web development and deployment.',
+    description: 'Posts and articles by Kaushal Patel from LinkedIn and dev.to: AI products, Python, Django, web development and deployment.',
   },
   {
     name: 'gitignore.git',

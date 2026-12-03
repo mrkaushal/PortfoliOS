@@ -58,11 +58,10 @@ const FileRow = ({ file, depth = 1, active, onClose }: FileRowProps) => (
         <VscClose size={14} />
       </button>
     )}
-    <Link href={file.path}>
-      <a className="flex flex-1 items-center gap-1.5 truncate">
+    <Link href={file.path} className="flex flex-1 items-center gap-1.5 truncate">
         <Image src={file.icon} alt="" height={16} width={16} />
         <span className="truncate">{file.name}</span>
-      </a>
+      
     </Link>
   </div>
 );

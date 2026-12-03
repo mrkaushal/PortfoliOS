@@ -17,11 +17,10 @@ export const ProjectImage = ({ project, className = '' }: { project: Project; cl
         <Image
           src={project.image}
           alt={`${project.name} screenshot`}
-          layout="fill"
-          objectFit="cover"
-          objectPosition="top"
+          fill
+          sizes="(min-width: 1280px) 400px, (min-width: 640px) 50vw, 100vw"
           onError={() => setFailed(true)}
-          className="transition-transform duration-500 group-hover:scale-105"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
         />
       )}
     </div>

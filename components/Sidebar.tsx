@@ -48,10 +48,9 @@ const ActivityButton = ({ Icon, label, active = false, onClick, href }: Activity
   );
 
   return href ? (
-    <Link href={href}>
-      <a className={className} title={label} aria-label={label}>
+    <Link href={href} className={className} title={label} aria-label={label}>
         {content}
-      </a>
+      
     </Link>
   ) : (
     <button type="button" className={className} title={label} aria-label={label} onClick={onClick}>

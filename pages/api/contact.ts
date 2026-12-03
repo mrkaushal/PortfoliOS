@@ -1,5 +1,5 @@
 import { Client } from '@notionhq/client';
-import type { RichTextTextInput } from '@notionhq/client/build/src/api-types';
+import type { RichTextItemRequest } from '@notionhq/client';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 // Contact form handler: saves each message as a row in a Notion database.
@@ -16,7 +16,7 @@ interface ContactBody {
 const LIMITS: Record<keyof ContactBody, number> = { name: 200, email: 200, subject: 200, message: 1000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const text = (content: string): RichTextTextInput[] => [{ type: 'text', text: { content } }];
+const text = (content: string): RichTextItemRequest[] => [{ type: 'text', text: { content } }];
 
 // Returns the cleaned body, or null if any field is missing, too long or invalid.
 const parseBody = (raw: unknown): ContactBody | null => {

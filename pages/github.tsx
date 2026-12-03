@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { GetStaticProps, InferGetStaticPropsType } from 'next';
 import Image from 'next/image';
-import GitHubCalendar from 'react-github-calendar';
+import dynamic from 'next/dynamic';
 import {
   VscRepo,
   VscOrganization,
@@ -33,11 +33,17 @@ import { fetchGithub, languageColor, timeAgo, formatDate } from '../lib/github';
 import type { GithubData } from '../lib/github';
 import type { GithubRepo, ThemeType } from '../types/content';
 
-type CalendarTheme = { level0: string; level1: string; level2: string; level3: string; level4: string };
+// The calendar fetches contribution data in the browser, so render it only there
+// (server-rendering it would never match the client and trigger a hydration error).
+const GitHubCalendar = dynamic(() => import('react-github-calendar').then((m) => m.GitHubCalendar), {
+  ssr: false,
+  loading: () => <div className="h-[150px] w-full animate-pulse rounded bg-list-hover" aria-label="Loading contributions" />,
+});
 
-const CALENDAR: Record<ThemeType, CalendarTheme> = {
-  dark: { level0: '#161b22', level1: '#0e4429', level2: '#006d32', level3: '#26a641', level4: '#39d353' },
-  light: { level0: '#ebe5d9', level1: '#d9c7a6', level2: '#c4a576', level3: '#a2804f', level4: '#7a5c32' },
+// Five colours per scheme, from no activity to most. Light matches the Kaushal Light theme.
+const CALENDAR_THEME = {
+  dark: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'],
+  light: ['#ebe5d9', '#d9c7a6', '#c4a576', '#a2804f', '#7a5c32'],
 };
 
 type SortKey = 'pushed' | 'stars' | 'name';
@@ -407,7 +413,7 @@ const GithubPage = ({ user, repos, ok }: InferGetStaticPropsType<typeof getStati
       <Reveal as="section" className="mt-12">
         <h2 className="mb-4 font-display text-3xl font-semibold text-heading">Contributions</h2>
         <div className="vs-card flex justify-center overflow-x-auto p-5 text-sm">
-          <GitHubCalendar username={user.login} theme={CALENDAR[themeType]} hideColorLegend />
+          <GitHubCalendar username={user.login} theme={CALENDAR_THEME} colorScheme={themeType} showColorLegend={false} />
         </div>
       </Reveal>
     </div>

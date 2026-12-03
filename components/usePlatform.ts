@@ -44,8 +44,6 @@ export const useDevice = (): Device | null => {
   return device;
 };
 
-export const usePlatform = (): Platform | null => useDevice()?.platform ?? null;
-
 /** Formats a shortcut for the platform: "Ctrl+Shift+P" → "⇧⌘P" on Apple devices. */
 export const formatShortcut = (shortcut: string, platform: Platform | null): string => {
   if (platform !== 'mac') return shortcut;

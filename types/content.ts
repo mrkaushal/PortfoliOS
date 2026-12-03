@@ -135,21 +135,41 @@ export interface SettingDefinition {
 
 export type Settings = Record<string, SettingValue>;
 
-/** A dev.to article, trimmed to the fields the site uses. */
-export interface Article {
-  id: number;
+/** A LinkedIn post you add by hand in data/linkedin.ts. */
+export interface LinkedInPost {
+  /** The post's link — "Copy link to post" on LinkedIn. */
+  url: string;
+  /** Date posted, YYYY-MM-DD. */
+  date: string;
+  /** Optional headline. If empty, the first sentence of `text` is used. */
+  title?: string;
+  /** The post text, or a short excerpt of it. */
+  text: string;
+  /** Optional image: a path in /public (e.g. /linkedin/post.jpg) or a full URL. */
+  image?: string;
+  /** Optional hashtags, without the #. */
+  tags?: string[];
+}
+
+export type FeedSource = 'linkedin' | 'devto';
+
+/** One item on the Articles page — a LinkedIn post or a dev.to article. */
+export interface FeedItem {
+  id: string;
+  source: FeedSource;
   title: string;
   description: string;
   url: string;
-  cover_image: string | null;
-  social_image: string | null;
-  published_at: string;
-  readable_publish_date: string;
-  reading_time_minutes: number | null;
-  tag_list: string[];
-  public_reactions_count: number;
-  comments_count: number;
-  page_views_count?: number;
+  image: string | null;
+  /** ISO date, used for sorting. */
+  date: string;
+  /** Pre-formatted date (formatted on the server so it renders identically everywhere). */
+  displayDate: string;
+  readingMinutes: number | null;
+  tags: string[];
+  reactions: number | null;
+  comments: number | null;
+  views: number | null;
 }
 
 export interface GithubUser {

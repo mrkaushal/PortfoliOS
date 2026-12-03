@@ -22,11 +22,10 @@ const NotFoundPage = () => {
       <ul className="flex max-w-xl flex-wrap justify-center gap-x-5 gap-y-2">
         {files.map((f) => (
           <li key={f.path}>
-            <Link href={f.path}>
-              <a className="vs-link flex items-center gap-1.5 text-sm">
+            <Link href={f.path} className="vs-link flex items-center gap-1.5 text-sm">
                 <Image src={f.icon} alt="" width={14} height={14} />
                 {f.name}
-              </a>
+              
             </Link>
           </li>
         ))}
