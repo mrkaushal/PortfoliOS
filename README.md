@@ -68,6 +68,7 @@ autocomplete fields and flag mistakes.
 | `data/projects.ts` | Projects (`featured: true` shows on the home page first) and tag colours |
 | `data/socials.ts` | Social/contact links |
 | `data/linkedin.ts` | LinkedIn posts shown on the Articles page next to your blog articles (paste link, date, text — see the file for steps) |
+| `data/changelog.ts` | Releases shown on the Changelog page |
 | `data/site.ts` | **SEO:** site URL, titles, description, keywords, share image, Twitter handle |
 | `data/navigation.ts` | Pages shown as "files" + each page's SEO description |
 | `data/themes.ts` | Colour theme catalogue (palettes are in `styles/themes.css`) |
@@ -90,11 +91,72 @@ environment variable — canonical URLs, the sitemap and share cards all use it.
 
 ## Environment variables
 
+For local development, copy `.env.example` to `.env.local` and fill in what you need. On your host
+(e.g. Vercel → Project → Settings → Environment Variables), add the same names and redeploy.
+
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Public URL of the site (overrides `data/site.ts`) |
-| `NOTION_API_TOKEN`, `NOTION_DATABASE_ID` | Contact form → saves messages to a Notion database |
+| `CONTACT_METHOD` | Where contact form messages go: `notion` (default) or `smtp`. See [Contact form](#contact-form) |
+| `NOTION_API_TOKEN`, `NOTION_DATABASE_ID` | Needed for `notion` |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Needed for `smtp` (`SMTP_PORT` defaults to 587) |
+| `SMTP_FROM`, `CONTACT_TO` | Optional for `smtp`: sender address (default `SMTP_USER`) and recipient (default: the email in `data/profile.ts`) |
 | `GITHUB_TOKEN` | Optional; raises the GitHub API rate limit for the `/github` page (a token with no scopes is enough) |
+
+## Contact form
+
+Messages can go to a **Notion database** or to **your email inbox**. Pick one with `CONTACT_METHOD`
+and follow its steps. Restart `pnpm dev` after changing `.env.local`.
+
+### Option 1: Notion
+
+1. Create an integration at [notion.so/my-integrations](https://www.notion.so/my-integrations) and
+   copy its secret.
+2. Create a full-page Notion database with exactly these properties:
+
+   | Property | Type |
+   | --- | --- |
+   | `Name` | Title |
+   | `Email` | Email |
+   | `Subject` | Text |
+   | `Message` | Text |
+
+3. Give the integration access: open the database, then **•••** → **Connections** → your integration.
+4. Copy the database ID from its URL: the 32 characters before `?v=`.
+5. Set the variables:
+
+   ```bash
+   CONTACT_METHOD=notion
+   NOTION_API_TOKEN=your-integration-secret
+   NOTION_DATABASE_ID=your-database-id
+   ```
+
+### Option 2: Email (SMTP)
+
+Works with any email provider that offers SMTP. Find the host, port and login in its help pages.
+
+```bash
+CONTACT_METHOD=smtp
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_USER=you@example.com
+SMTP_PASS="your-password"
+```
+
+Keep the quotes around the password, and put a backslash before any `$` in it. Port 465 uses TLS
+from the start; any other port must support STARTTLS.
+
+**Gmail:** use `smtp.gmail.com`, port `587` and your Gmail address. Your normal password won't work:
+turn on 2-Step Verification, then create an app password at
+[myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords) and use that as `SMTP_PASS`.
+
+Messages arrive with the visitor's address as Reply-To, so you can just hit reply.
+
+### If messages don't arrive
+
+The form shows "Couldn't send right now" and the reason is printed in the server log (the `pnpm dev`
+terminal, or your host's function logs), including the names of any missing variables. For email,
+check your spam folder too.
 
 ## Project structure
 
@@ -104,7 +166,7 @@ data/         ← your content
 pages/        Next.js pages and API routes
 styles/       Tailwind entry + theme colour variables
 types/        TypeScript types for the content
-lib/          GitHub and articles data fetching, date helpers
+lib/          GitHub and articles data fetching, contact form delivery, date helpers
 ```
 
 ## Articles feed

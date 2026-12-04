@@ -174,6 +174,17 @@ export interface FeedItem {
   views: number | null;
 }
 
+export type ChangeType = 'added' | 'changed' | 'fixed' | 'removed';
+
+/** One release on the Changelog page. */
+export interface Release {
+  version: string;
+  /** YYYY-MM-DD. */
+  date: string;
+  title: string;
+  changes: { type: ChangeType; text: string; href?: string }[];
+}
+
 export interface GithubUser {
   login: string;
   name: string | null;

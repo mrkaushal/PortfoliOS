@@ -1,25 +1,13 @@
-import { Client } from '@notionhq/client';
-import type { RichTextItemRequest } from '@notionhq/client';
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { deliverMessage } from '../../lib/contact';
+import type { ContactMessage } from '../../lib/contact';
 
-// Contact form handler: saves each message as a row in a Notion database.
-// Needs NOTION_API_TOKEN and NOTION_DATABASE_ID environment variables.
-const notion = new Client({ auth: process.env.NOTION_API_TOKEN });
-
-interface ContactBody {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}
-
-const LIMITS: Record<keyof ContactBody, number> = { name: 200, email: 200, subject: 200, message: 1000 };
+// Contact form handler: checks the message, then sends it to Notion or by email (lib/contact.ts).
+const LIMITS: Record<keyof ContactMessage, number> = { name: 200, email: 200, subject: 200, message: 1000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const text = (content: string): RichTextItemRequest[] => [{ type: 'text', text: { content } }];
-
 // Returns the cleaned body, or null if any field is missing, too long or invalid.
-const parseBody = (raw: unknown): ContactBody | null => {
+const parseBody = (raw: unknown): ContactMessage | null => {
   let data: unknown = raw;
   if (typeof raw === 'string') {
     try {
@@ -30,8 +18,8 @@ const parseBody = (raw: unknown): ContactBody | null => {
   }
   if (!data || typeof data !== 'object') return null;
   const record = data as Record<string, unknown>;
-  const body = {} as ContactBody;
-  for (const key of Object.keys(LIMITS) as (keyof ContactBody)[]) {
+  const body = {} as ContactMessage;
+  for (const key of Object.keys(LIMITS) as (keyof ContactMessage)[]) {
     const value = record[key];
     if (typeof value !== 'string' || !value.trim() || value.length > LIMITS[key]) return null;
     body[key] = value.trim();
@@ -50,22 +38,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(400).json({ msg: 'Invalid form data' });
   }
 
-  const databaseId = process.env.NOTION_DATABASE_ID;
-  if (!databaseId || !process.env.NOTION_API_TOKEN) {
-    console.error('Contact form: NOTION_API_TOKEN / NOTION_DATABASE_ID are not set');
-    return res.status(500).json({ msg: 'Failed' });
-  }
-
   try {
-    await notion.pages.create({
-      parent: { database_id: databaseId },
-      properties: {
-        Name: { type: 'title', title: text(body.name) },
-        Email: { type: 'email', email: body.email },
-        Subject: { type: 'rich_text', rich_text: text(body.subject) },
-        Message: { type: 'rich_text', rich_text: text(body.message) },
-      },
-    });
+    await deliverMessage(body);
     return res.status(201).json({ msg: 'Success' });
   } catch (error) {
     console.error(error);

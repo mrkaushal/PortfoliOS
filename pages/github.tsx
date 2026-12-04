@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { GetStaticProps, InferGetStaticPropsType } from 'next';
 import Image from 'next/image';
-import dynamic from 'next/dynamic';
 import {
   VscRepo,
   VscOrganization,
@@ -25,40 +24,17 @@ import {
   VscWarning,
   VscPersonAdd,
 } from 'react-icons/vsc';
+import ContributionCity from '../components/ContributionCity';
 import RepoCard, { LanguageDot } from '../components/RepoCard';
 import { CountUp, Reveal, Segmented, spotlight, useCopy } from '../components/ui';
-import { themes, getTheme } from '../data/themes';
 import { profile } from '../data';
 import { fetchGithub, languageColor, timeAgo, formatDate } from '../lib/github';
 import type { GithubData } from '../lib/github';
-import type { GithubRepo, ThemeType } from '../types/content';
-
-// The calendar fetches contribution data in the browser, so render it only there
-// (server-rendering it would never match the client and trigger a hydration error).
-const GitHubCalendar = dynamic(() => import('react-github-calendar').then((m) => m.GitHubCalendar), {
-  ssr: false,
-  loading: () => <div className="h-[150px] w-full animate-pulse rounded bg-list-hover" aria-label="Loading contributions" />,
-});
-
-// Five colours per scheme, from no activity to most. Light matches the Kaushal Light theme.
-const CALENDAR_THEME = {
-  dark: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353'],
-  light: ['#ebe5d9', '#d9c7a6', '#c4a576', '#a2804f', '#7a5c32'],
-};
+import { fetchContributions } from '../lib/contributions';
+import type { Contributions } from '../lib/contributions';
+import type { GithubRepo } from '../types/content';
 
 type SortKey = 'pushed' | 'stars' | 'name';
-
-const useThemeType = () => {
-  const [type, setType] = useState<ThemeType>('dark');
-  useEffect(() => {
-    const update = (id: string) => setType(themes.find((t) => t.id === id)?.type || 'dark');
-    update(getTheme());
-    const onTheme = (e: CustomEvent<string>) => update(e.detail);
-    window.addEventListener('themechange', onTheme);
-    return () => window.removeEventListener('themechange', onTheme);
-  }, []);
-  return type;
-};
 
 // Current time, set after mount so server HTML and first client render match.
 const useNow = () => {
@@ -217,8 +193,7 @@ const Activity = ({ repos, now, onSelect }: { repos: GithubRepo[]; now: number |
   </ol>
 );
 
-const GithubPage = ({ user, repos, ok }: InferGetStaticPropsType<typeof getStaticProps>) => {
-  const themeType = useThemeType();
+const GithubPage = ({ user, repos, ok, contributions }: InferGetStaticPropsType<typeof getStaticProps>) => {
   const now = useNow();
   const detailsRef = useRef<HTMLDivElement>(null);
 
@@ -412,20 +387,28 @@ const GithubPage = ({ user, repos, ok }: InferGetStaticPropsType<typeof getStati
       {/* Contributions */}
       <Reveal as="section" className="mt-12">
         <h2 className="mb-4 font-display text-3xl font-semibold text-heading">Contributions</h2>
-        <div className="vs-card flex justify-center overflow-x-auto p-5 text-sm">
-          <GitHubCalendar username={user.login} theme={CALENDAR_THEME} colorScheme={themeType} showColorLegend={false} />
-        </div>
+        {contributions ? (
+          <ContributionCity data={contributions} username={user.login} />
+        ) : (
+          <p className="text-muted">
+            Couldn&apos;t load contributions right now. See them on{' '}
+            <a href={user.html_url} target="_blank" rel="noopener noreferrer" className="vs-link">GitHub</a>.
+          </p>
+        )}
       </Reveal>
     </div>
   );
 };
 
-export const getStaticProps: GetStaticProps<GithubData> = async () => {
-  const data = await fetchGithub(profile.github, profile.avatar);
+export const getStaticProps: GetStaticProps<GithubData & { contributions: Contributions | null }> = async () => {
+  const [data, contributions] = await Promise.all([
+    fetchGithub(profile.github, profile.avatar),
+    fetchContributions(profile.github, profile.timezone),
+  ]);
   return {
-    props: data,
+    props: { ...data, contributions },
     // Retry sooner if GitHub was unreachable.
-    revalidate: data.ok ? 600 : 60,
+    revalidate: data.ok && contributions ? 600 : 60,
   };
 };
 

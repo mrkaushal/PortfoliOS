@@ -43,9 +43,9 @@ export const files: FileEntry[] = [
     description: 'Projects built by Kaushal Patel with Python, Django, Streamlit, Next.js and more.',
   },
   {
-    name: 'articles.json',
+    name: 'articles.rss',
     path: '/articles',
-    icon: '/json_icon.svg',
+    icon: '/rss_icon.svg',
     title: 'Articles',
     description: 'LinkedIn posts and blog articles by Kaushal Patel: AI products, Python, Django, web development and deployment.',
   },
@@ -55,6 +55,13 @@ export const files: FileEntry[] = [
     icon: '/git_icon.svg',
     title: 'GitHub',
     description: "Kaushal Patel's latest GitHub repositories and contribution activity.",
+  },
+  {
+    name: 'CHANGELOG.md',
+    path: '/changelog',
+    icon: '/markdown_icon.svg',
+    title: 'Changelog',
+    description: "What's new in PortfoliOS, Kaushal Patel's portfolio: new features, changes and fixes in each release.",
   },
 ];
 

@@ -42,25 +42,25 @@ const ArticlesPage = ({ items }: InferGetStaticPropsType<typeof getStaticProps>)
   return (
     <div className="mx-auto max-w-6xl px-6 py-10 md:px-12">
       <p className="font-mono text-sm text-muted">
-        <span className="text-syn-punct">{'{ '}</span>
-        <span className="text-syn-prop">&quot;sources&quot;</span>
-        <span className="text-syn-punct">: [</span>
+        <span className="text-syn-punct">&lt;</span>
+        <span className="text-syn-tag">feed</span> <span className="text-syn-prop">sources</span>
+        <span className="text-syn-punct">=&quot;</span>
         {LINKEDIN && (
-          <a href={LINKEDIN.href} target="_blank" rel="noopener noreferrer" className="text-syn-string hover:underline">
-            &quot;linkedin&quot;
-          </a>
+          <>
+            <a href={LINKEDIN.href} target="_blank" rel="noopener noreferrer" className="text-syn-string hover:underline">
+              linkedin
+            </a>{' '}
+          </>
         )}
-        {LINKEDIN && BLOG && <span className="text-syn-punct">, </span>}
         {BLOG && (
           <a href={BLOG} target="_blank" rel="noopener noreferrer" className="text-syn-string hover:underline">
-            &quot;blog&quot;
+            blog
           </a>
         )}
-        <span className="text-syn-punct">], </span>
-        <span className="text-syn-prop">&quot;count&quot;</span>
-        <span className="text-syn-punct">: </span>
-        <span className="text-syn-number">{items.length}</span>
-        <span className="text-syn-punct">{' }'}</span>
+        <span className="text-syn-punct">&quot;</span> <span className="text-syn-prop">count</span>
+        <span className="text-syn-punct">=&quot;</span>
+        <span className="text-syn-string">{items.length}</span>
+        <span className="text-syn-punct">&quot; /&gt;</span>
       </p>
       <h1 className="mt-2 font-display text-4xl font-semibold text-heading md:text-5xl">Posts &amp; articles</h1>
       <p className="mt-2 max-w-2xl text-muted">

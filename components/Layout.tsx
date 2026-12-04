@@ -17,6 +17,9 @@ import type { PaletteMode, PendingCommand, UIState } from './UIContext';
 import { useSettings } from './SettingsContext';
 import { findFile } from '../data';
 
+// Where you land after closing home.jsx or the last tab.
+const WELCOME = '/welcome';
+
 const isMobile = () => typeof window !== 'undefined' && window.innerWidth < 768;
 
 const Layout = ({ children }: { children: ReactNode }) => {
@@ -25,7 +28,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
   const [explorerOpen, setExplorerOpen] = useState(true);
   const [palette, setPalette] = useState<PaletteMode | null>(null);
   const [openTabs, setOpenTabs] = useState<string[]>(() =>
-    [...new Set(['/', router.pathname])].filter((p) => findFile(p))
+    router.pathname === WELCOME ? [] : [...new Set(['/', router.pathname])].filter((p) => findFile(p))
   );
 
   const [pendingCommand, setPendingCommand] = useState<PendingCommand | null>(null);
@@ -87,7 +90,7 @@ const Layout = ({ children }: { children: ReactNode }) => {
       const next = openTabs.filter((t) => t !== path);
       setOpenTabs(next);
       if (path === router.pathname) {
-        void router.push(next[index] || next[index - 1] || '/');
+        void router.push(path === '/' ? WELCOME : next[index] || next[index - 1] || WELCOME);
       }
     },
     [openTabs, router]

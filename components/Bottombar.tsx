@@ -22,8 +22,9 @@ const LANGUAGES: Record<string, string> = {
   '/resume': 'PDF',
   '/contact': 'CSS',
   '/projects': 'JavaScript',
-  '/articles': 'JSON',
+  '/articles': 'XML',
   '/github': 'Ignore',
+  '/changelog': 'Markdown',
   '/settings': 'JSON with Comments',
 };
 
