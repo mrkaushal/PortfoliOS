@@ -2,6 +2,7 @@ import type { AppProps } from 'next/app';
 import Head from 'next/head';
 import { fontVariables } from '../lib/fonts';
 import Layout from '../components/Layout';
+import BootScreen from '../components/BootScreen';
 import Seo from '../components/Seo';
 import { SettingsProvider } from '../components/SettingsContext';
 import '../styles/globals.css';
@@ -18,6 +19,7 @@ function MyApp({ Component, pageProps }: AppProps) {
         <Seo seo={pageProps.seo} />
         <Component {...pageProps} />
       </Layout>
+      <BootScreen />
     </SettingsProvider>
   );
 }

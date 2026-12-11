@@ -2,6 +2,7 @@ import { Html, Head, Main, NextScript } from 'next/document';
 import { DEFAULT_THEME, themeInitScript } from '../data/themes';
 import { settingsInitScript } from '../data/settings';
 import { site } from '../data';
+import { bootInitScript } from '../components/BootScreen';
 
 export default function Document() {
   return (
@@ -15,8 +16,8 @@ export default function Document() {
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-        {/* Applies saved theme + settings before first paint (no flash). */}
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript + settingsInitScript }} />
+        {/* Applies saved theme + settings before first paint (no flash), and decides whether the boot screen plays. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript + settingsInitScript + bootInitScript }} />
       </Head>
       <body>
         <Main />

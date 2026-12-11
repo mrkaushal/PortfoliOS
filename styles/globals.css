@@ -111,6 +111,150 @@
     @apply rounded-full border border-line px-2.5 py-0.5 text-xs text-editor-fg;
   }
 
+  /* ---------- Boot screen (components/BootScreen.tsx) ---------- */
+  .boot {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background:
+      radial-gradient(60rem 30rem at 50% 38%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+      var(--editor-bg);
+    color: var(--editor-fg);
+    font-family: var(--font-mono);
+    transition: opacity 0.45s ease, visibility 0.45s;
+    /* Failsafe: never stay up, even if JavaScript fails after first paint. */
+    animation: boot-failsafe 0.45s ease 4s forwards;
+  }
+  /* No JavaScript, repeat view, reduced motion or setting off: never shown. */
+  html:not(.js) .boot,
+  [data-skip-boot] .boot {
+    display: none;
+  }
+  .boot.is-leaving {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .boot-inner {
+    position: relative;
+    width: min(29rem, 100% - 3rem);
+    font-size: 13px;
+    line-height: 1.7;
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1), filter 0.45s ease;
+  }
+  .boot.is-leaving .boot-inner {
+    transform: translateY(-14px) scale(0.98);
+    filter: blur(3px);
+  }
+  /* The KP logo types itself in, row by row. */
+  .boot-logo {
+    margin-bottom: 1.25rem;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.12;
+    color: var(--accent);
+    text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .boot-logo span {
+    display: block;
+    width: max-content;
+    clip-path: inset(0 100% 0 0);
+    animation: boot-type 0.32s steps(13, end) var(--d) forwards;
+  }
+  .boot-title {
+    margin-bottom: 1rem;
+    font-weight: 700;
+    color: var(--heading);
+  }
+  .boot-title,
+  .boot-line {
+    opacity: 0;
+    animation: boot-line 0.22s ease-out var(--d) forwards;
+  }
+  .boot-log {
+    min-height: 8.5em;
+  }
+  .boot-line {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .boot-ok {
+    color: var(--term-green);
+    white-space: pre;
+  }
+  .boot-prompt {
+    color: var(--term-green);
+  }
+  .boot-path {
+    color: var(--term-blue);
+  }
+  .boot-dim {
+    color: var(--muted);
+  }
+  .boot-bar {
+    margin-top: 1.25rem;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--border);
+  }
+  .boot-bar > i {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: boot-bar 1.15s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
+  }
+  .boot-hint {
+    margin-top: 0.75rem;
+    font-size: 11px;
+    color: var(--muted);
+    opacity: 0;
+    animation: boot-line 0.4s ease 0.9s forwards;
+  }
+  .boot-hint-touch {
+    display: none;
+  }
+  @media (hover: none) and (pointer: coarse) {
+    .boot-hint-keys {
+      display: none;
+    }
+    .boot-hint-touch {
+      display: inline;
+    }
+  }
+  /* A faint scanline sweeps down once, like a screen warming up. */
+  .boot-scan {
+    position: absolute;
+    inset: -30% 0 auto;
+    height: 30%;
+    pointer-events: none;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--accent) 7%, transparent), transparent);
+    animation: boot-scan 1.4s ease-in-out forwards;
+  }
+  @keyframes boot-type {
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes boot-line {
+    from { opacity: 0; transform: translateX(-6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes boot-bar {
+    to { transform: scaleX(1); }
+  }
+  @keyframes boot-scan {
+    to { transform: translateY(460%); }
+  }
+  @keyframes boot-failsafe {
+    to { opacity: 0; visibility: hidden; }
+  }
+
   /* Blinking text cursor (respects the "Cursor Blinking" setting) */
   .cursor {
     @apply inline-block w-[0.55em] animate-blink bg-accent align-middle;

@@ -13,6 +13,7 @@ import {
 } from '../data';
 import { themes, setTheme, getTheme } from '../data/themes';
 import type { FeedItem } from '../types/content';
+import { ASCII_LOGO } from '../lib/logo';
 
 import { VscAdd, VscTrash, VscChevronUp, VscChevronDown, VscClose, VscTerminal } from 'react-icons/vsc';
 import { useUI } from './UIContext';
@@ -177,14 +178,6 @@ const Articles = ({ limit }: { limit: number }) => {
 };
 
 // `neofetch` — a playful system-info card.
-// Plain ASCII so it lines up in every monospace font.
-const LOGO = [
-  ' _  __ ____  ',
-  '| |/ /|  _ \\ ',
-  "| ' / | |_) |",
-  '| . \\ |  __/ ',
-  '|_|\\_\\|_|    ',
-];
 
 const Neofetch = () => {
   const theme = themes.find((t) => t.id === getTheme())?.name;
@@ -200,7 +193,7 @@ const Neofetch = () => {
   ];
   return (
     <div className="flex flex-wrap gap-x-6 gap-y-2 py-1">
-      <pre className="leading-tight text-accent">{LOGO.join('\n')}</pre>
+      <pre className="leading-tight text-accent">{ASCII_LOGO.join('\n')}</pre>
       <div className="whitespace-normal">
         <div>
           <span className="text-term-green">{profile.github}</span>@<span className="text-term-green">portfolios</span>

@@ -49,6 +49,14 @@ export const settingsSchema: SettingDefinition[] = [
     default: false,
   },
   {
+    id: 'workbench.startupScreen',
+    category: 'Workbench',
+    title: 'Startup Screen',
+    description: 'Play the PortfoliOS boot screen on your first visit in a session.',
+    type: 'boolean',
+    default: true,
+  },
+  {
     id: 'breadcrumbs.enabled',
     category: 'Workbench',
     title: 'Breadcrumbs',
